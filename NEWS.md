@@ -1,3 +1,16 @@
+# HEdtree 0.1.0
+
+First version prepared for CRAN. Existing code should run unchanged.
+
+* The licence is now MIT (previously CC BY 4.0).
+* R 4.1 or later is needed, as was already the case for the DiagrammeR package.
+* ggplot2 is no longer needed. The packages used to save plots
+  (DiagrammeRsvg and rsvg) are now suggested.
+* Tree strings that use functions from ggplot2, here, MASS or stringr now need
+  that package to be loaded with `library()`.
+* All functions have fuller help pages with examples.
+* Added tests.
+
 # HEdtree 0.0.0.9000
 
 * Added a `NEWS.md` file to track changes to the package.

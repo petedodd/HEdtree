@@ -12,7 +12,7 @@ LabelFromData(tree, data)
 \item{data}{a \code{data.frame} whose columns are the labels to be added}
 }
 \value{
-This operates by side effect
+Used for its side effect of changing \code{tree}
 }
 \description{
 This function will set (add or overwrite) tree label values based on
@@ -20,6 +20,14 @@ a data.frame whose columns are the labels to be added.
 The rows of the data.frame should correspond to the way the tree is structured.
 This can be used in conjunction with \code{tree2file} by adding columns to
 CSV output, reading them in to be used as data input to this function.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+LabelFromData(tree, data.frame(tests = c(1, 0, 0), deaths = c(0, 0.1, 0.3)))
+print(tree, "p", "tests", "deaths")
 }
 \author{
 Pete Dodd

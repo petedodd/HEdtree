@@ -17,7 +17,7 @@ First make sure that the package is loaded:
 
 ```{r}
 library(HEdtree)
-library(data.tree) # needed?
+library(data.tree) # for making trees directly
 ```
 
 # Making a tree
@@ -61,7 +61,7 @@ mb2$qol <- "b2q"
 mb2$cost <- "b2c"
 ```
 
-We can check we're on the right lines using ASCI-style visualization:
+We can check we're on the right lines using ASCII-style visualization:
 
 ```{r}
 print(myt, "p", "cost", "qol")
@@ -85,7 +85,7 @@ We can look at an exhaustive list of parameters defined using
 (varnmz <- showParmz(myt)$vars)
 ```
 
-The function `showParmz` also collates variables which are defined in terms of other defined parameters (using arithmetic operations e.g.). It is permissible to define a cost using such an operation, e.g. `r `test$qol <- '(b1q-.1)/2'` 
+The function `showParmz` also collates variables which are defined in terms of other defined parameters (using arithmetic operations e.g.). It is permissible to define a cost using such an operation, e.g. `mb1$qol <- '(b1q-.1)/2'`.
 
 Functions that evaluate these strings on data.frames are built using
 
@@ -134,28 +134,51 @@ If fewer/more labels are needed, this can be achieved using
 plotter(myt, varz = c("name"), edgelabel = FALSE)
 ```
 
-If further formatting or I/O is required, `ToDiagrammeRGraph` exports the graph as a `DiagrammeR` object (see package of the same name). Or just assign the return value to some variable, e.g. `test`, whereupon `test$x$digram` will contain the associated DOT code.
+If further formatting or I/O is required, `ToDiagrammeRGraph` exports the graph as a `DiagrammeR` object (see package of the same name). Or just assign the return value to some variable, e.g. `test`, whereupon `test$x$diagram` will contain the associated DOT code.
 
 # Reading in parameters
 
-TODO
+Parameters and their distributions can be kept in a table, such as a CSV file. The first column has the parameter names and the second has their distributions; see `?parse.parmtable` for those available. Fixed parameters are given as a number. The function `parse.parmtable` turns the table into a list of parameters, each with functions for random draws (`r`), density (`d`) and quantiles (`q`).
+
+```{r}
+tab <- data.frame(
+  NAME = c("p.treat", "c.drug", "q.treat", "q.none"),
+  DISTRIBUTION = c("B(20,80)", "G(4,25)", "B(90,10)", "0.7")
+)
+P <- parse.parmtable(tab)
+P$c.drug$r(3)
+P$c.drug$q(0.5)
+```
+
+If a directory is given as the argument `testdir`, plots and a summary table of the distributions are written there to be checked.
+
+# Probabilistic sensitivity analysis
+
+A sample from these distributions is made with `makePSA`, giving a row for each set of parameters.
+
+```{r}
+set.seed(1)
+PSA <- makePSA(1000, P)
+head(PSA)
+```
+
+The tree functions can then be applied to each row, and `appendResults` adds the answers as new columns.
+
+```{r}
+tx <- Node$new("start", p = "1", cost = "0", qol = "0")
+tx$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "q.treat")
+tx$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "q.none")
+PSA <- appendResults(PSA, makeTfuns(tx), verbose = FALSE)
+summary(PSA[, c("cost", "qol")])
+```
 
 # Manipulating subtrees
 
 
-Looping back is not permitted (these are *tree* models after all). However, subtrees can be copied and added, potentiall after modification.
+Looping back is not permitted (these are *tree* models after all). However, subtrees can be copied and added, potentially after modification.
 
 ```{r}
 mbCopy <- Clone(mb)
 mb2$AddChildNode(mbCopy)
 print(myt, "p", "cost", "qol")
 ```
-
-
-# TODO
-
-* PSA
-* parameter tables
-
-
-

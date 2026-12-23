@@ -7,13 +7,16 @@
 ilogit(x)
 }
 \arguments{
-\item{x}{Number}
+\item{x}{numeric vector}
 }
 \value{
-real
+numeric vector of probabilities
 }
 \description{
 Inverse logit function
+}
+\examples{
+ilogit(c(-1, 0, 1))
 }
 \author{
 Pete Dodd

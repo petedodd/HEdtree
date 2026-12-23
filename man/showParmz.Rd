@@ -9,16 +9,23 @@ showParmz(node, parmz = c("cost", "p", "qol"))
 \arguments{
 \item{node}{a \code{data.tree} object that must contain a probability field \code{p}}
 
-\item{parmz}{Parameters}
+\item{parmz}{names of the node attributes to search for parameters}
 }
 \value{
-\code{list} of length 2: unique basic parameters
- and unique calculation-defined parameters
+\code{list} of length 2: unique basic parameters (\code{vars})
+ and unique calculation-defined parameters (\code{calcs})
 }
 \description{
-This function just fetches the parameters used in the model (and prints them).
+This function just fetches the parameters used in the model.
 It separates those which are basic and require separate definition from
 those that are specified via calculations.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+showParmz(tree)
 }
 \author{
 Pete Dodd

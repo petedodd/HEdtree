@@ -9,14 +9,26 @@ appendResults(D, L, nmz = NULL, verbose = TRUE)
 \arguments{
 \item{D}{the PSA data}
 
-\item{L}{a list of functions}
+\item{L}{a named list of functions, as made by \code{\link{makeTfuns}}}
 
-\item{nmz}{Optional vector specifying a subset of the functions in \code{F} to run}
+\item{nmz}{Optional vector specifying a subset of the functions in \code{L} to run,
+named without the \code{fun} ending}
 
 \item{verbose}{Print what's happening (default=\code{TRUE})}
 }
+\value{
+\code{D} with a column of results added for each function
+}
 \description{
 Append a number of results to data
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+dat <- data.frame(p.treat = c(0.2, 0.8), c.drug = 10)
+appendResults(dat, makeTfuns(tree), verbose = FALSE)
 }
 \author{
 Pete Dodd

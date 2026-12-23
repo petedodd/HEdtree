@@ -19,6 +19,11 @@ getLNparms(mid, var, med = TRUE)
 \description{
 Parameters for a lognormal distribution: mu & sdlog from median/mean and variance
 }
+\examples{
+parms <- getLNparms(mid = 2, var = 0.5)
+parms
+qlnorm(0.5, parms$mu, parms$sig)
+}
 \author{
 Pete Dodd
 }

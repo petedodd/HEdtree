@@ -10,10 +10,15 @@ top(x)
 \item{x}{Tree}
 }
 \value{
-a tree
+The first child of \code{x}, as a tree
 }
 \description{
 Ditch the top of tree on reading
+}
+\examples{
+tree <- MSorg2tree(system.file("Dx.txt", package = "HEdtree"))
+tree
+top(tree)
 }
 \author{
 Pete Dodd

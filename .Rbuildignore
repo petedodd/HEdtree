@@ -1,4 +1,4 @@
-tmp/*
+^tmp$
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
@@ -6,9 +6,8 @@ tmp/*
 ^scripts$
 ^docs$
 ^README\.Rmd$
-^LICENSE\.md$
 ^CRAN-RELEASE$
 ^cran-comments\.md$
 ^codecov\.yml$
-man-roxygen
+^man-roxygen$
 ^\.lintr$

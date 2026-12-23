@@ -7,13 +7,16 @@
 logit(x)
 }
 \arguments{
-\item{x}{String}
+\item{x}{numeric vector of probabilities}
 }
 \value{
-real
+numeric vector, the log-odds of \code{x}
 }
 \description{
 Logit function
+}
+\examples{
+logit(c(0.1, 0.5))
 }
 \author{
 Pete Dodd

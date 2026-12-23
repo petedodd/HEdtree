@@ -13,9 +13,15 @@ org2LoL(fn)
 A \code{list} of \code{list}s
 }
 \description{
-Reads and Emacs org-mode file and generates a list-of-lists.
+Reads an Emacs org-mode file and generates a list-of-lists.
 This is used primarily as an intermediate: \code{org2tree}
 returns a \code{data.tree} directly.
+}
+\examples{
+fn <- tempfile(fileext = ".org")
+writeLines(c("* Test", "** Positive", "*** Treated", "** Negative"), fn)
+str(org2LoL(fn))
+unlink(fn)
 }
 \author{
 Pete Dodd

@@ -9,7 +9,7 @@ GetNodeLabel(node, varz = c("name", "cost", "qol"))
 \arguments{
 \item{node}{a \code{data.tree} object that must contain a probability field \code{p}}
 
-\item{varz}{Variables}
+\item{varz}{names of the node attributes to include}
 }
 \value{
 \code{string} to be used as label
@@ -21,3 +21,4 @@ and nodes used by \code{plotter}.
 \author{
 Pete Dodd
 }
+\keyword{internal}

@@ -9,9 +9,9 @@ plotter(node, varz = c("name", "cost", "qol"), edgelabel = TRUE)
 \arguments{
 \item{node}{a \code{data.tree} object that must contain a probability field \code{p}}
 
-\item{varz}{Variables}
+\item{varz}{names of the node attributes to show in the boxes}
 
-\item{edgelabel}{Edge labels}
+\item{edgelabel}{whether to show probabilities on the edges}
 }
 \value{
 \code{DiagrammeR} object
@@ -21,6 +21,14 @@ This is a simplified plotting utility that allows visual checking of decision
 tree models. By default, the node names, costs, HRQoLs are displayed as well
 as the edge probabilities. The node attributes to display can be specified in
 \code{varz}. The boolean \code{edgelabel} variable allows turning the edge labels off.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+plotter(tree)
+plotter(tree, varz = "name", edgelabel = FALSE)
 }
 \author{
 Pete Dodd

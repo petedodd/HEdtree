@@ -4,9 +4,10 @@
 ##' and nodes used by \code{plotter}.
 ##'
 ##' @template args-node
-##' @param varz Variables
+##' @param varz names of the node attributes to include
 ##' @return \code{string} to be used as label
 ##' @author Pete Dodd
+##' @keywords internal
 GetNodeLabel <- function(node, varz = c("name", "cost", "qol")) {
   nmz <- c()
   for (nm in varz) nmz <- c(nmz, node[[nm]])

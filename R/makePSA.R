@@ -6,7 +6,13 @@
 ##' @param P parameter object (eg from parse.parmtable)
 ##' @param dbls list of 2-D name vectors for any parameter pairs
 ##'    generated jointly (same order as in \code{P})
-##' @return \code{data.table}
+##' @return \code{data.table} with a column for each parameter and \code{N} rows
+##' @examples
+##' parms <- parse.parmtable(data.frame(
+##'   NAME = c("p.treat", "c.drug", "acc:mn", "acc:sg"),
+##'   DISTRIBUTION = c("B(2,8)", "10", "MVN:[0,2]", "MVN:[[1,-0.5],[-0.5,1]]")
+##' ))
+##' makePSA(5, parms, dbls = list(c("logit.sens", "logit.spec")))
 ##' @author Pete Dodd
 ##' @import data.table
 ##' @export

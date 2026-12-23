@@ -9,10 +9,10 @@ getAQ(node, qnt = "cost")
 \arguments{
 \item{node}{a \code{data.tree} object that must contain a probability field \code{p}}
 
-\item{qnt}{Quantity}
+\item{qnt}{name of the quantity to average over the tree}
 }
 \value{
-\code{string} to be evaluated in calculations
+A character string giving the calculation in terms of the tree's parameters
 }
 \description{
 This can be used to generate a string corresponding to calculating
@@ -21,6 +21,13 @@ The tree is specified as the input \code{node}, which must be a
 \code{data.tree} object containing probability variables as \code{p}.
 The quantity to be averaged over must be a node attribute \code{qnt},
 which defaults as \code{cost}.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+getAQ(tree, "cost")
 }
 \author{
 Pete Dodd

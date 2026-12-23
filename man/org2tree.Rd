@@ -13,11 +13,17 @@ org2tree(fn)
 A \code{data.tree} tree object
 }
 \description{
-Reads and Emacs org-mode file and generates a \code{data.tree} tree object.
+Reads an Emacs org-mode file and generates a \code{data.tree} tree object.
 This enables rapid specification of and experimentation with tree logics.
 Different levels of the hierarchy as specified by the number of asterisks
 the line begins with (a space must follow the asterisks).
 Emacs provides folding and other tools for rapidly editing org-mode files.
+}
+\examples{
+fn <- tempfile(fileext = ".org")
+writeLines(c("* Test", "** Positive", "*** Treated", "** Negative"), fn)
+org2tree(fn)
+unlink(fn)
 }
 \author{
 Pete Dodd

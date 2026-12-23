@@ -7,18 +7,30 @@
 MergeByName(rootnode, nodetoadd, nodename, usecase = TRUE, leavesonly = FALSE)
 }
 \arguments{
-\item{rootnode}{Root node}
+\item{rootnode}{Root node of the tree to add to}
 
-\item{nodetoadd}{Node to add}
+\item{nodetoadd}{Root node of the tree whose children are added}
 
-\item{nodename}{Node name}
+\item{nodename}{Name of the nodes to add to}
 
 \item{usecase}{Match case in nodename? (must be TRUE currently)}
 
 \item{leavesonly}{Merge only onto leaves? Logical}
 }
+\value{
+Used for its side effect of changing \code{rootnode}
+}
 \description{
-Merge a tree onto another by node name
+The children of \code{nodetoadd} are copied onto every node of the tree
+\code{rootnode} that is called \code{nodename}.
+}
+\examples{
+tree <- txt2tree(system.file("Dx.txt", package = "HEdtree"))
+outcome <- data.tree::Node$new("outcome")
+outcome$AddChild("Dies", p = "cfr")
+outcome$AddChild("Survives", p = "1-cfr")
+MergeByName(tree, outcome, "Negative")
+print(tree, "p")
 }
 \author{
 Pete Dodd

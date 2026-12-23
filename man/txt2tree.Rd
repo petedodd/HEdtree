@@ -7,13 +7,18 @@
 txt2tree(x)
 }
 \arguments{
-\item{x}{Filename relative to 'here'}
+\item{x}{Filename relative to the project directory, as found by
+\code{\link[here]{here}}, or a full path}
 }
 \value{
-A tree
+A \code{data.tree} tree object
 }
 \description{
-See also MSorg2tree
+This reads a file with \code{\link{MSorg2tree}} and drops the extra node that
+it leaves at the top of the tree.
+}
+\examples{
+txt2tree(system.file("Dx.txt", package = "HEdtree"))
 }
 \author{
 Pete Dodd

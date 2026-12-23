@@ -1,12 +1,25 @@
 ##' Making Odin ODEs from tree
 ##'
+##' This writes ordinary differential equations for flow through a tree, in the
+##' syntax used by the \pkg{odin} package. Nodes must have a probability \code{p}
+##' and a mean time spent in the node \code{T}.
+##'
 ##' @param tree input tree
 ##' @param rootname base for naming convention
 ##' @param rootinflow if adding a flow in from existing model
 ##' @param dimensions the dimensions if an array model
 ##' @param times.array should the timescales also be arrays or not?
 ##' @param quants vector of entry-accruing quantities like cost to accumulate
-##' @return list
+##' @return A \code{list} with elements \code{odata} (a \code{data.table} of the
+##'  equations for each node), \code{pmz} (names of the parameters) and
+##'  \code{EQNS} (character vector of odin code)
+##' @examples
+##' tree <- data.tree::Node$new("start", p = "1", T = "0")
+##' care <- tree$AddChild("in care", p = "1", T = "t.care")
+##' care$AddChild("treated", p = "p.treat", T = "t.treat")
+##' care$AddChild("untreated", p = "1-p.treat", T = "t.none")
+##' model <- makeOdinModel(tree)
+##' cat(model$EQNS, sep = "\n")
 ##' @author Pete Dodd
 ##' @export
 makeOdinModel <- function(tree,

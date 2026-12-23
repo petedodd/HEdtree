@@ -17,7 +17,11 @@ This function reads an MS word organisation chart (saved as plain text)
 file and generates a \code{data.tree} tree object.
 This enables rapid specification of and experimentation with tree logics.
 Different levels of the hierarchy are specified in the text file by the
-number of tabs the line begins with.
+number of tabs the line begins with. The result has an extra node at the top,
+which can be removed with \code{\link{top}}; \code{\link{txt2tree}} does this.
+}
+\examples{
+MSorg2tree(system.file("Dx.txt", package = "HEdtree"))
 }
 \author{
 Pete Dodd

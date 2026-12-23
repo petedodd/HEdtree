@@ -8,8 +8,14 @@
 ##' which defaults as \code{cost}.
 ##'
 ##' @template args-node
-##' @param qnt Quantity
-##' @return \code{string} to be evaluated in calculations
+##' @param qnt name of the quantity to average over the tree
+##' @return A character string giving the calculation in terms of the tree's parameters
+##' @examples
+##' tree <- data.tree::Node$new("start")
+##' tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+##' tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+##' tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+##' getAQ(tree, "cost")
 ##' @author Pete Dodd
 ##' @export
 getAQ <- function(node, qnt = "cost") {

@@ -15,7 +15,12 @@ getAB(E, V)
 \code{list} containing a & b
 }
 \description{
-Parameters for a beta distribution: a & b from
+Parameters for a beta distribution: a & b from the mean and variance
+}
+\examples{
+parms <- getAB(E = 0.6, V = 0.02)
+parms
+parms$a / (parms$a + parms$b)
 }
 \author{
 Pete Dodd

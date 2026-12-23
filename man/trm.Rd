@@ -2,18 +2,21 @@
 % Please edit documentation in R/utilities.R
 \name{trm}
 \alias{trm}
-\title{Utility function to trim whitespace}
+\title{Utility function to remove spaces}
 \usage{
 trm(x)
 }
 \arguments{
-\item{x}{String}
+\item{x}{character vector}
 }
 \value{
-string
+\code{x} with all spaces removed
 }
 \description{
-Utility function to trim whitespace
+Utility function to remove spaces
+}
+\examples{
+trm(" a b ")
 }
 \author{
 Pete Dodd

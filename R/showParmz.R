@@ -1,13 +1,19 @@
 ##' List parameters in model
 ##'
-##' This function just fetches the parameters used in the model (and prints them).
+##' This function just fetches the parameters used in the model.
 ##' It separates those which are basic and require separate definition from
 ##' those that are specified via calculations.
 ##'
 ##' @template args-node
-##' @param parmz Parameters
-##' @return \code{list} of length 2: unique basic parameters
-##'  and unique calculation-defined parameters
+##' @param parmz names of the node attributes to search for parameters
+##' @return \code{list} of length 2: unique basic parameters (\code{vars})
+##'  and unique calculation-defined parameters (\code{calcs})
+##' @examples
+##' tree <- data.tree::Node$new("start")
+##' tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+##' tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+##' tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+##' showParmz(tree)
 ##' @author Pete Dodd
 ##' @export
 showParmz <- function(node, parmz = c("cost", "p", "qol")) {
@@ -30,12 +36,19 @@ showParmz <- function(node, parmz = c("cost", "p", "qol")) {
 }
 
 
-##' List parameters in model
+##' List all parameters in model
 ##'
-##' Fetches the parameters used in the model for use in testing.
+##' Fetches the parameters used in the model for use in testing, including those
+##' that only appear within calculations.
 ##'
 ##' @param TREE decision tree object
-##' @return \code{vector} of  unique basic parameters
+##' @return character vector of unique basic parameters
+##' @examples
+##' tree <- data.tree::Node$new("start")
+##' tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+##' tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+##' tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+##' showAllParmz(tree)
 ##' @author Pete Dodd
 ##' @export
 showAllParmz <- function(TREE) {
@@ -52,14 +65,24 @@ showAllParmz <- function(TREE) {
   unique(cx)
 }
 
-##' List parameters in model
+##' Make test data for a model
 ##'
 ##' This function makes a dummy PSA dataset based on a set of
-##' parameters for function testing
+##' parameters for function testing. All values are random draws between 0 and 1.
 ##'
-##' @param ncheck Number to check
-##' @param vnames Vector of names
-##' @return \code{data.frame} of dummy PSA for testing tree functions
+##' @param ncheck number of rows to make
+##' @param vnames vector of parameter names
+##' @return \code{data.table} of dummy PSA for testing tree functions
+##' @examples
+##' tree <- data.tree::Node$new("start")
+##' tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+##' tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+##' tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+##' tree$Set(check = c(0, 1, 1))
+##' dat <- makeTestData(5, showAllParmz(tree))
+##' dat
+##' ## the probabilities leaving the tree should add up to 1
+##' makeTfuns(tree, "check")$checkfun(dat)
 ##' @author Pete Dodd
 ##' @export
 makeTestData <- function(ncheck, vnames) {

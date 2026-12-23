@@ -7,11 +7,11 @@
 orgAns0(inp, lvl, LVLS)
 }
 \arguments{
-\item{inp}{Input}
+\item{inp}{character vector of node names, in the order of the file}
 
-\item{lvl}{Level}
+\item{lvl}{the level to start from}
 
-\item{LVLS}{Levels}
+\item{LVLS}{numeric vector of the levels of each element of \code{inp}}
 }
 \value{
 A \code{list} of \code{list}s
@@ -19,6 +19,9 @@ A \code{list} of \code{list}s
 \description{
 This does the work underlying \code{org2LoL} and \code{org2tree}.
 The function recursively evaluates to parse Emacs org-mode files.
+}
+\examples{
+str(orgAns0(c("Test", "Positive", "Treated", "Negative"), 1, c(1, 2, 3, 2)))
 }
 \author{
 Pete Dodd

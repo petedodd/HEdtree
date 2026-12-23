@@ -1,29 +1,39 @@
 Package: HEdtree
-Title: A Package For Decision Tree Modelling
-Version: 0.0.0.999
+Title: Decision Tree Modelling for Health Economics
+Version: 0.1.0
 Authors@R: c(
-    person("Pete", "Dodd",
-      email="p.j.dodd@sheffield.ac.uk",
-      role = c("aut", "cre"),comment = c(ORCID = "0000-0001-5825-9347")),
-    person("Nathan", "Green", email="n.green@ucl.ac.uk", role = c("ctb")))
-Description: This package uses the `data.tree` package for simply specifying decision tree models
-   in health economics, and includes utilities for visualisation and applying model to arbitrary PSA data.
-Depends: R (>= 3.0.1)
-License: CC BY 4.0
-LazyData: true
+    person("Pete", "Dodd", , "p.j.dodd@sheffield.ac.uk", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0001-5825-9347")),
+    person("Nathan", "Green", , "n.green@ucl.ac.uk", role = "ctb")
+  )
+Description: Specify decision tree models for health economics using the tree
+    objects of the 'data.tree' package. Trees can be read from text files,
+    combined, and labelled with probabilities, costs and other quantities.
+    The labelled tree is turned into functions that calculate mean outcomes
+    for data on many sets of parameters, as used in probabilistic sensitivity
+    analysis. Includes utilities for reading tables of parameter
+    distributions, plotting trees, simulating cohorts, and writing
+    differential equation models in the syntax of the 'odin' package.
+License: MIT + file LICENSE
+URL: https://github.com/petedodd/HEdtree
+BugReports: https://github.com/petedodd/HEdtree/issues
+Depends: 
+    R (>= 4.1)
 Imports: 
-    data.tree,
     data.table,
+    data.tree,
     DiagrammeR,
-    ggplot2,
     here,
     MASS,
-    stringr,
-Suggests:
+    stringr
+Suggests: 
+    DiagrammeRsvg,
     knitr,
     rmarkdown,
+    rsvg,
     testthat (>= 3.0.0)
-VignetteBuilder: knitr
-RoxygenNote: 7.3.2
+VignetteBuilder: 
+    knitr
 Config/testthat/edition: 3
 Encoding: UTF-8
+Config/roxygen2/version: 8.0.0

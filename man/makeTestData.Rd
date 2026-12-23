@@ -2,21 +2,32 @@
 % Please edit documentation in R/showParmz.R
 \name{makeTestData}
 \alias{makeTestData}
-\title{List parameters in model}
+\title{Make test data for a model}
 \usage{
 makeTestData(ncheck, vnames)
 }
 \arguments{
-\item{ncheck}{Number to check}
+\item{ncheck}{number of rows to make}
 
-\item{vnames}{Vector of names}
+\item{vnames}{vector of parameter names}
 }
 \value{
-\code{data.frame} of dummy PSA for testing tree functions
+\code{data.table} of dummy PSA for testing tree functions
 }
 \description{
 This function makes a dummy PSA dataset based on a set of
-parameters for function testing
+parameters for function testing. All values are random draws between 0 and 1.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+tree$Set(check = c(0, 1, 1))
+dat <- makeTestData(5, showAllParmz(tree))
+dat
+## the probabilities leaving the tree should add up to 1
+makeTfuns(tree, "check")$checkfun(dat)
 }
 \author{
 Pete Dodd

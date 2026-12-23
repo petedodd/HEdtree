@@ -2,7 +2,7 @@
 % Please edit documentation in R/showParmz.R
 \name{showAllParmz}
 \alias{showAllParmz}
-\title{List parameters in model}
+\title{List all parameters in model}
 \usage{
 showAllParmz(TREE)
 }
@@ -10,10 +10,18 @@ showAllParmz(TREE)
 \item{TREE}{decision tree object}
 }
 \value{
-\code{vector} of  unique basic parameters
+character vector of unique basic parameters
 }
 \description{
-Fetches the parameters used in the model for use in testing.
+Fetches the parameters used in the model for use in testing, including those
+that only appear within calculations.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+showAllParmz(tree)
 }
 \author{
 Pete Dodd

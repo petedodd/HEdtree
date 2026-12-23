@@ -13,8 +13,22 @@ tree2file(TREE, filename, ...)
 
 \item{...}{Label names to include}
 }
+\value{
+Used for its side effect of writing the file \code{filename}
+}
 \description{
-Write a CSV tree with labels
+The output can be edited and read back in as input to
+\code{\link{LabelFromData}}.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+fn <- tempfile(fileext = ".csv")
+tree2file(tree, fn, "p", "cost")
+read.csv(fn)
+unlink(fn)
 }
 \author{
 Pete Dodd

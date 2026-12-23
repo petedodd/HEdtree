@@ -6,9 +6,16 @@
 ##' `varz`. The boolean `edgelabel` variable allows turning the edge labels off.
 ##'
 ##' @template args-node
-##' @param varz Variables
-##' @param edgelabel Edge labels
+##' @param varz names of the node attributes to show in the boxes
+##' @param edgelabel whether to show probabilities on the edges
 ##' @return \code{DiagrammeR} object
+##' @examples
+##' tree <- data.tree::Node$new("start")
+##' tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+##' tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+##' tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+##' plotter(tree)
+##' plotter(tree, varz = "name", edgelabel = FALSE)
 ##' @author Pete Dodd
 ##' @importFrom grDevices dev.off pdf png
 ##' @importFrom graphics curve title
@@ -16,7 +23,6 @@
 ##'             qbeta qexp qgamma qlnorm qnorm rbeta
 ##'             rexp rgamma rlnorm rmultinom rnorm runif
 ##' @importFrom utils write.csv
-##' @import ggplot2
 ##' @md
 ##' @export
 plotter <- function(node, varz = c("name", "cost", "qol"), edgelabel = TRUE) {

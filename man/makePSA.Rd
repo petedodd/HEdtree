@@ -15,10 +15,17 @@ makePSA(N, P, dbls = list())
 generated jointly (same order as in \code{P})}
 }
 \value{
-\code{data.table}
+\code{data.table} with a column for each parameter and \code{N} rows
 }
 \description{
 This function facilitates generating a PSA data.table object from a parameter object
+}
+\examples{
+parms <- parse.parmtable(data.frame(
+  NAME = c("p.treat", "c.drug", "acc:mn", "acc:sg"),
+  DISTRIBUTION = c("B(2,8)", "10", "MVN:[0,2]", "MVN:[[1,-0.5],[-0.5,1]]")
+))
+makePSA(5, parms, dbls = list(c("logit.sens", "logit.spec")))
 }
 \author{
 Pete Dodd

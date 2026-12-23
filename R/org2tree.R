@@ -3,10 +3,12 @@
 ##' This does the work underlying \code{org2LoL} and \code{org2tree}.
 ##' The function recursively evaluates to parse Emacs org-mode files.
 ##'
-##' @param inp Input
-##' @param lvl Level
-##' @param LVLS Levels
+##' @param inp character vector of node names, in the order of the file
+##' @param lvl the level to start from
+##' @param LVLS numeric vector of the levels of each element of \code{inp}
 ##' @return A \code{list} of \code{list}s
+##' @examples
+##' str(orgAns0(c("Test", "Positive", "Treated", "Negative"), 1, c(1, 2, 3, 2)))
 ##' @author Pete Dodd
 ##' @export
 orgAns0 <- function(inp, lvl, LVLS) {
@@ -29,12 +31,17 @@ orgAns0 <- function(inp, lvl, LVLS) {
 
 ##' Emacs org-mode file to list-of-lists
 ##'
-##' Reads and Emacs org-mode file and generates a list-of-lists.
+##' Reads an Emacs org-mode file and generates a list-of-lists.
 ##' This is used primarily as an intermediate: \code{org2tree}
 ##' returns a \code{data.tree} directly.
 ##'
 ##' @param fn the filename
 ##' @return A \code{list} of \code{list}s
+##' @examples
+##' fn <- tempfile(fileext = ".org")
+##' writeLines(c("* Test", "** Positive", "*** Treated", "** Negative"), fn)
+##' str(org2LoL(fn))
+##' unlink(fn)
 ##' @author Pete Dodd
 ##' @export
 org2LoL <- function(fn) {
@@ -54,7 +61,7 @@ org2LoL <- function(fn) {
 
 ##' Emacs org-mode file to \code{data.tree} tree
 ##'
-##' Reads and Emacs org-mode file and generates a \code{data.tree} tree object.
+##' Reads an Emacs org-mode file and generates a \code{data.tree} tree object.
 ##' This enables rapid specification of and experimentation with tree logics.
 ##' Different levels of the hierarchy as specified by the number of asterisks
 ##' the line begins with (a space must follow the asterisks).
@@ -62,6 +69,11 @@ org2LoL <- function(fn) {
 ##'
 ##' @param fn the filename
 ##' @return A \code{data.tree} tree object
+##' @examples
+##' fn <- tempfile(fileext = ".org")
+##' writeLines(c("* Test", "** Positive", "*** Treated", "** Negative"), fn)
+##' org2tree(fn)
+##' unlink(fn)
 ##' @author Pete Dodd
 ##' @export
 org2tree <- function(fn) {
@@ -74,10 +86,13 @@ org2tree <- function(fn) {
 ##' file and generates a \code{data.tree} tree object.
 ##' This enables rapid specification of and experimentation with tree logics.
 ##' Different levels of the hierarchy are specified in the text file by the
-##' number of tabs the line begins with.
+##' number of tabs the line begins with. The result has an extra node at the top,
+##' which can be removed with \code{\link{top}}; \code{\link{txt2tree}} does this.
 ##'
 ##' @param fn the filename
 ##' @return A \code{data.tree} tree object
+##' @examples
+##' MSorg2tree(system.file("Dx.txt", package = "HEdtree"))
 ##' @author Pete Dodd
 ##' @export
 MSorg2tree <- function(fn) {

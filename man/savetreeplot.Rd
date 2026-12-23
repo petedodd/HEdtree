@@ -2,17 +2,29 @@
 % Please edit documentation in R/utilities.R
 \name{savetreeplot}
 \alias{savetreeplot}
-\title{Ditch the top of tree on reading}
+\title{Save a plot of a tree to file}
 \usage{
 savetreeplot(tree, fn)
 }
 \arguments{
 \item{tree}{tree to plot}
 
-\item{fn}{file name}
+\item{fn}{file name, with an ending of png, pdf, svg or ps}
+}
+\value{
+Used for its side effect of writing the file \code{fn}
 }
 \description{
-Ditch the top of tree on reading
+This needs the \pkg{DiagrammeRsvg} and \pkg{rsvg} packages to be installed.
+}
+\examples{
+if (requireNamespace("DiagrammeRsvg", quietly = TRUE) &&
+  requireNamespace("rsvg", quietly = TRUE)) {
+  tree <- txt2tree(system.file("Dx.txt", package = "HEdtree"))
+  fn <- tempfile(fileext = ".png")
+  savetreeplot(tree, fn)
+  unlink(fn)
+}
 }
 \author{
 Pete Dodd

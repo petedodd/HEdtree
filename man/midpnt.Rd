@@ -7,13 +7,16 @@
 midpnt(x)
 }
 \arguments{
-\item{x}{String}
+\item{x}{character vector}
 }
 \value{
-numeric
+numeric vector
 }
 \description{
 Expects something like M (Mlo,Mhi) or M (Mlo - Mhi)
+}
+\examples{
+midpnt(c("0.6 (0.3,0.9)", "12 (3 - 20)"))
 }
 \author{
 Pete Dodd

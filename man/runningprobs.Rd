@@ -10,10 +10,19 @@ runningprobs(tree)
 \item{tree}{input tree}
 }
 \value{
-by side-effect on tree as runningprob
+Used for its side effect of setting \code{runningprob} on each node
+ of \code{tree}
 }
 \description{
-Attach probabilities of reaching each node
+The probabilities are strings to be evaluated given parameter values.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+runningprobs(tree)
+print(tree, "p", "runningprob")
 }
 \author{
 Pete Dodd

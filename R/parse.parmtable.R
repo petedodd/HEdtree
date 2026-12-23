@@ -3,35 +3,47 @@
 ##' This function is designed to simplify the workflow by allowing specification
 ##' of parameters/priors in an external CSV file following certain conventions.
 ##'
-##' Work in progress: need to add other distributions; testing functionality etc
-##'
 ##' @details
 ##' The following distributions are handled:
 ##'
-##' \itemize{
-##'  \item{"Normal"}{ defined as \code{N(mean,sd)}}
-##'  \item{"Log-Normal"}{ defined as \code{LN(mu,sdlog)}}
-##'  \item{"Beta"}{ defined as \code{B(a,b)}}
-##'  \item{"Exponential"}{ defined as \code{E(rate)}}
+##' \describe{
+##'  \item{Normal}{defined as \code{N(mean,sd)}}
+##'  \item{Log-Normal}{defined as \code{LN(mu,sdlog)}}
+##'  \item{Beta}{defined as \code{B(a,b)}}
+##'  \item{Gamma}{defined as \code{G(shape,scale)}}
+##'  \item{Exponential}{defined as \code{E(rate)}}
+##'  \item{Multivariate normal}{defined over two rows, with names ending in
+##'   \code{:mn} and \code{:sg}, as \code{MVN:[m1,m2]} for the means and
+##'   \code{MVN:[[v1,c],[c,v2]]} for the variance-covariance matrix}
 ##' }
 ##'
-##' TODO document & expand inputs below,
+##' A definition that is a single number gives a fixed parameter.
 ##'
-##' @param data in data, first col parm name, second definition
-##' @param outfile optional name for test table out
-##' @param dpl number of dps for reporting (TODO)
-##' @param testdir test directory. Settings this acts as a flag for action. TODO
-##' @param qn quantiles to report in table TODO
-##' @param tgphfmt test graph format (default 'png', otherwide 'pdf')
-##' @return \code{list} of functions for RV computations and associated names
+##' If \code{testdir} is given, a density plot for each parameter and a table of
+##' quantiles are written there. Nothing is written otherwise.
+##'
+##' @param data input \code{data.frame}: first column parameter name, second
+##'  column definition. Any other columns are ignored.
+##' @param outfile optional file name for the table of quantiles (default
+##'  \code{out_parmtable.csv} in \code{testdir})
+##' @param dpl number of decimal places in the table of quantiles
+##' @param testdir optional directory for test output, created if needed
+##' @param qn upper quantile to report in the table; the lower is \code{1-qn}
+##' @param tgphfmt test graph format (default 'png', otherwise 'pdf')
+##' @return A named \code{list} with an element for each parameter. For a
+##'  distribution this is a list containing functions \code{r} (random draws),
+##'  \code{d} (density) and \code{q} (quantiles), and the definition; for a fixed
+##'  parameter it is the value.
 ##' @examples
-##' tst <- parse.parmtable(data.frame(parm=c('blah','nla'),dist=c('LN(2,3)','N(2,3)')))
+##' tst <- parse.parmtable(data.frame(
+##'   parm = c("blah", "nla", "fixed"),
+##'   dist = c("LN(2,3)", "N(2,3)", "10")
+##' ))
 ##' tst[[1]]$r(10)
-##' tst[['blah']]$r(10)
+##' tst[["blah"]]$q(0.5)
+##' tst$fixed
 ##'
 ##' @author Pete Dodd
-##' @import stringr
-##' @import MASS
 ##' @export
 parse.parmtable <- function(data, # in data, first col parm name, second defn
                             outfile = NULL, # name for test table out
@@ -218,5 +230,3 @@ parse.parmtable <- function(data, # in data, first col parm name, second defn
   }
   rez
 }
-
-## TODO:  other items, vignette etc

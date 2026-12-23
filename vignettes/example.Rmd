@@ -2,7 +2,7 @@
 title: "Basic Example"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{example}
+  %\VignetteIndexEntry{Basic Example}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -23,7 +23,7 @@ We can load in a tree structure as a text file.
 ```{r setup, warning=FALSE, message=FALSE}
 library(HEdtree)
 
-Dx <- txt2tree("inst/Dx.txt")
+Dx <- txt2tree(system.file("Dx.txt", package = "HEdtree"))
 
 Dx
 ```
@@ -83,15 +83,14 @@ print(Dx, "deaths", "check")
 Example of using CSV I/O to set labels.
 
 ```{r, eval = FALSE}
-tree2file(Dx, filename = here::here("inst/Dx0.csv"), "p", "check", "deaths", "treatments")
+tree2file(Dx, filename = "Dx0.csv", "p", "check", "deaths", "treatments")
 ```
 
 ```{r}
 ## read in and set labels
-CD <- read.csv(here::here("inst/Dx1.csv")) # the edited version
+CD <- read.csv(system.file("Dx1.csv", package = "HEdtree")) # the edited version
 
-Dx$Set(p = CD$p)
-Dx$Set(treatments = CD$treatments)
+LabelFromData(Dx, CD[, c("p", "treatments")])
 
 print(Dx, "p", "treatments", "deaths")
 ```

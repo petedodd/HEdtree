@@ -14,16 +14,27 @@ simulate(tree, N, P)
 \item{P}{list of data.frame/table row of parameters}
 }
 \value{
-by side-effect on tree as N
+Used for its side effect of setting \code{N} on each node of
+ \code{tree}
 }
 \description{
 This is for simulating numbers from studies.
 The tree can be converted afterwards with something like
 }
 \details{
-\code{ToDataFrameTable(RStbtxo, "pathString", "N")}
+\code{ToDataFrameTable(tree, "pathString", "N")}
 
-which is part of the data.tree library.
+which is part of the data.tree package. The name masks
+\code{\link[stats]{simulate}} when HEdtree is attached; that can still be
+used as \code{stats::simulate}.
+}
+\examples{
+tree <- data.tree::Node$new("start")
+tree$AddChild("treated", p = "p.treat", cost = "c.drug", qol = "0.9")
+tree$AddChild("untreated", p = "1-p.treat", cost = "0", qol = "0.7")
+tree$Set(p = "1", cost = "0", qol = "0", filterFun = data.tree::isRoot)
+simulate(tree, N = 100, P = list(p.treat = 0.2))
+print(tree, "p", "N")
 }
 \author{
 Pete Dodd
