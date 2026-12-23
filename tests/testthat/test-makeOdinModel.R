@@ -24,3 +24,16 @@ test_that("nodes with zero time have no outflow", {
   expect_true("deriv(N1.2) <- 0 - 0" %in% res$EQNS)
   expect_false(any(grepl("/(0)", res$EQNS, fixed = TRUE)))
 })
+
+test_that("quantities do not repeat equations for nodes with several children", {
+  plain <- makeOdinModel(timed_tree())$EQNS
+  eqns <- makeOdinModel(timed_tree(), quants = "cost")$EQNS
+  expect_equal(anyDuplicated(eqns), 0)
+  expect_setequal(eqns[seq_along(plain)], plain)
+  ## one term for each of the 4 nodes, so costs are counted once
+  cost <- grep("^deriv\\(cost\\)", eqns, value = TRUE)
+  expect_equal(
+    cost,
+    "deriv(cost) <- ca * 0+ca1 * N1.1*(pa1)/(ta)+0 * N1.1*(1-pa1)/(ta)+cb * 0"
+  )
+})

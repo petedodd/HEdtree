@@ -105,6 +105,14 @@ test_that("values are extracted from bracketed ranges", {
   expect_equal(trm(" a b "), "ab")
 })
 
+test_that("ranges can include negative numbers and exponents", {
+  x <- c("-1 (-2,-0.5)", "1 (-2 - 3)", "-1 (-2 - -0.5)", "-1(-2--0.5)", "0.01 (1e-3, 2E-2)")
+  expect_equal(midpnt(x), c(-1, 1, -1, -1, 0.01))
+  expect_equal(lopnt(x), c(-2, -2, -2, -2, 0.001))
+  expect_equal(hipnt(x), c(-0.5, 3, -0.5, -0.5, 0.02))
+  expect_equal(lopnt(c(NA, "0.5")), c(NA, 0.5))
+})
+
 test_that("logit and ilogit are inverses", {
   p <- c(0.1, 0.5, 0.99)
   expect_equal(logit(p), qlogis(p))

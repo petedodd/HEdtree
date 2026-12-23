@@ -166,7 +166,7 @@ makeOdinModel <- function(tree,
   if (length(quants) > 0) {
     quantsL <- c("oname", quants)
     DFU <- merge(DFU,
-      DF[, quantsL, with = FALSE],
+      unique(DF[, quantsL, with = FALSE]), # DF repeats nodes with several children
       by = "oname"
     )
     for (qn in quants) {

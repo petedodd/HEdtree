@@ -13,7 +13,8 @@ MergeByName(rootnode, nodetoadd, nodename, usecase = TRUE, leavesonly = FALSE)
 
 \item{nodename}{Name of the nodes to add to}
 
-\item{usecase}{Match case in nodename? (must be TRUE currently)}
+\item{usecase}{Match upper and lower case in \code{nodename}? If \code{FALSE},
+names that differ only in case are also matched.}
 
 \item{leavesonly}{Merge only onto leaves? Logical}
 }

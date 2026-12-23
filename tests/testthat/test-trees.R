@@ -29,6 +29,18 @@ test_that("MergeByName adds subtrees to matching nodes", {
   expect_equal(names(tree$b$children), c("x", "y"))
 })
 
+test_that("MergeByName can ignore case", {
+  sub <- data.tree::Node$new("sub")
+  sub$AddChild("x")
+  tree <- make_tree()
+  MergeByName(tree, sub, "B")
+  expect_equal(tree$totalCount, 5)
+  MergeByName(tree, sub, "B", usecase = FALSE)
+  expect_equal(names(tree$b$children), "x")
+  MergeByName(tree, sub, "A", usecase = FALSE, leavesonly = TRUE)
+  expect_equal(tree$totalCount, 6)
+})
+
 test_that("PruneByOutcome keeps routes to chosen leaves only", {
   tree <- make_tree()
   expect_equal(node_names(PruneByOutcome(tree, "alive")), c("start", "a", "a1", "b"))

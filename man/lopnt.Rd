@@ -13,7 +13,8 @@ lopnt(x)
 numeric vector
 }
 \description{
-Expects something like M (Mlo,Mhi) or M (Mlo - Mhi)
+Expects something like M (Mlo,Mhi) or M (Mlo - Mhi). The numbers can be
+negative.
 }
 \examples{
 lopnt(c("0.6 (0.3,0.9)", "12 (3 - 20)"))

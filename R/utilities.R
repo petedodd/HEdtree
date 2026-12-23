@@ -57,7 +57,8 @@ trm <- function(x) gsub(" ", "", x)
 
 ##' Utility function for extracting midpoint from bracketed uncertainty ranges
 ##'
-##' Expects something like M (Mlo,Mhi) or M (Mlo - Mhi)
+##' Expects something like M (Mlo,Mhi) or M (Mlo - Mhi). The numbers can be
+##' negative.
 ##' @param x character vector
 ##' @return numeric vector
 ##' @examples
@@ -69,9 +70,23 @@ midpnt <- function(x) {
   as.numeric(trm(x))
 }
 
+## Internal: get one end of a bracketed range
+## part is which end to take: "\\1" for low, "\\2" for high
+## other is the pattern to use for text that is not simply two numbers in brackets
+.rangepnt <- function(x, part, other) {
+  x <- trm(x)
+  number <- "([-+]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?)"
+  range <- paste0(".*\\(", number, "[,|-]", number, "\\).*")
+  simple <- grepl(range, x, perl = TRUE)
+  x[simple] <- sub(range, part, x[simple], perl = TRUE)
+  x[!simple] <- gsub(other, "\\1", x[!simple], perl = TRUE)
+  as.numeric(x)
+}
+
 ##' Utility function for extracting low point from bracketed uncertainty ranges
 ##'
-##' Expects something like M (Mlo,Mhi) or M (Mlo - Mhi)
+##' Expects something like M (Mlo,Mhi) or M (Mlo - Mhi). The numbers can be
+##' negative.
 ##' @param x character vector
 ##' @return numeric vector
 ##' @examples
@@ -79,13 +94,13 @@ midpnt <- function(x) {
 ##' @author Pete Dodd
 ##' @export
 lopnt <- function(x) {
-  x <- gsub(".*\\((.*?)[,|-].*", "\\1", x, perl = TRUE)
-  as.numeric(trm(x))
+  .rangepnt(x, "\\1", ".*\\((.*?)[,|-].*")
 }
 
 ##' Utility function for extracting high point from bracketed uncertainty ranges
 ##'
-##' Expects something like M (Mlo,Mhi) or M (Mlo - Mhi)
+##' Expects something like M (Mlo,Mhi) or M (Mlo - Mhi). The numbers can be
+##' negative.
 ##' @param x character vector
 ##' @return numeric vector
 ##' @examples
@@ -93,8 +108,7 @@ lopnt <- function(x) {
 ##' @author Pete Dodd
 ##' @export
 hipnt <- function(x) {
-  x <- gsub(".*[,|-](.*?)\\).*", "\\1", x, perl = TRUE)
-  as.numeric(trm(x))
+  .rangepnt(x, "\\2", ".*[,|-](.*?)\\).*")
 }
 
 ##' Logit function
@@ -128,7 +142,8 @@ ilogit <- function(x) exp(x) / (1 + exp(x))
 ##' @param rootnode Root node of the tree to add to
 ##' @param nodetoadd Root node of the tree whose children are added
 ##' @param nodename Name of the nodes to add to
-##' @param usecase Match case in nodename? (must be TRUE currently)
+##' @param usecase Match upper and lower case in \code{nodename}? If \code{FALSE},
+##'  names that differ only in case are also matched.
 ##' @param leavesonly Merge only onto leaves? Logical
 ##' @return Used for its side effect of changing \code{rootnode}
 ##' @examples
@@ -145,19 +160,22 @@ MergeByName <- function(rootnode,
                         nodename,
                         usecase = TRUE,
                         leavesonly = FALSE) {
+  matches <- function(x) {
+    if (usecase) x$name == nodename else tolower(x$name) == tolower(nodename)
+  }
   if (!leavesonly) {
     rootnode$Do(
       function(node) {
         for (K in nodetoadd$children) node$AddChildNode(data.tree::Clone(K))
       },
-      filterFun = function(x) (x$name == nodename)
+      filterFun = matches
     )
   } else {
     rootnode$Do(
       function(node) {
         for (K in nodetoadd$children) node$AddChildNode(data.tree::Clone(K))
       },
-      filterFun = function(x) (x$name == nodename) && x$isLeaf
+      filterFun = function(x) matches(x) && x$isLeaf
     )
   }
   ## by side-effect
