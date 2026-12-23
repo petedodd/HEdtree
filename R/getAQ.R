@@ -13,13 +13,13 @@
 ##' @author Pete Dodd
 ##' @export
 getAQ <- function(node, qnt = "cost") {
-    ss <- node[[qnt]]
-    if (!node$isRoot && is.null(node$p)) stop(paste0("Probability not found for node:", node$name, "!"))
-    if (is.null(ss)) ss <- "0"
-    if (node$leafCount > 0) {
-        for (kid in node$children) {
-            ss <- paste0(ss, "+(", kid$p, ")*(", getAQ(kid, qnt = qnt), ")")
-        }
+  ss <- node[[qnt]]
+  if (!node$isRoot && is.null(node$p)) stop(paste0("Probability not found for node:", node$name, "!"))
+  if (is.null(ss)) ss <- "0"
+  if (node$leafCount > 0) {
+    for (kid in node$children) {
+      ss <- paste0(ss, "+(", kid$p, ")*(", getAQ(kid, qnt = qnt), ")")
     }
-    ss
+  }
+  ss
 }

@@ -11,3 +11,4 @@ tmp/*
 ^cran-comments\.md$
 ^codecov\.yml$
 man-roxygen
+^\.lintr$

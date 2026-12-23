@@ -23,3 +23,9 @@ make_data <- function() {
 }
 
 node_names <- function(tree) unname(tree$Get("name"))
+
+timed_tree <- function() {
+  tree <- make_tree()
+  tree$Set(T = c("0", "ta", "ta1", "ta2", "tb"))
+  tree
+}

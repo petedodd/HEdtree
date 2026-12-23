@@ -1,9 +1,3 @@
-timed_tree <- function() {
-  tree <- make_tree()
-  tree$Set(T = c("0", "ta", "ta1", "ta2", "tb"))
-  tree
-}
-
 test_that("makeOdinModel writes an equation for each node below the root", {
   res <- makeOdinModel(timed_tree())
   expect_named(res, c("odata", "pmz", "EQNS"))
