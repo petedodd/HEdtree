@@ -14,7 +14,7 @@ parse.parmtable(
 )
 }
 \arguments{
-\item{data}{input \code{data.frame}: first column parameter name, second
+\item{data}{input \code{data.frame} (or similar): first column parameter name, second
 column definition. Any other columns are ignored.}
 
 \item{outfile}{optional file name for the table of quantiles (default

@@ -22,7 +22,7 @@
 ##' If \code{testdir} is given, a density plot for each parameter and a table of
 ##' quantiles are written there. Nothing is written otherwise.
 ##'
-##' @param data input \code{data.frame}: first column parameter name, second
+##' @param data input \code{data.frame} (or similar): first column parameter name, second
 ##'  column definition. Any other columns are ignored.
 ##' @param outfile optional file name for the table of quantiles (default
 ##'  \code{out_parmtable.csv} in \code{testdir})
@@ -53,6 +53,9 @@ parse.parmtable <- function(data, # in data, first col parm name, second defn
                             tgphfmt = "png") { # type of graphs to use
   ## seeking to avoid R CMD check visible bindings NOTES
   pz <- mn <- sg <- Uchol <- x <- NULL
+
+  ## data.table and tibble inputs do not give vectors with data[, 1]
+  if (is.data.frame(data)) data <- as.data.frame(data)
 
   ## rest
   parz <- as.character(data[, 1])
@@ -180,7 +183,7 @@ parse.parmtable <- function(data, # in data, first col parm name, second defn
     otbl <- list()
     ## plots
     for (i in seq_along(rez)) {
-      if (length(rez[[i]]) > 1) {
+      if (is.list(rez[[i]]) && !is.null(rez[[i]]$name)) { # distributions only
         ## plots
         if (tgphfmt == "pdf") pdf(paste0(testdir, "/", rez[[i]]$parm, ".pdf"))
         if (tgphfmt == "png") png(paste0(testdir, "/", rez[[i]]$parm, ".png"))
@@ -219,13 +222,17 @@ parse.parmtable <- function(data, # in data, first col parm name, second defn
         }
       }
     }
-    otbl <- do.call("rbind", otbl)
+    if (length(otbl) > 0) {
+      otbl <- do.call("rbind", otbl)
+    } else { # nothing to summarize: table with no rows
+      otbl <- data.frame(parm = character(), mid = numeric(), lo = numeric(), hi = numeric())
+    }
     fmt <- paste0("%.", dpl, "f")
     otbl$mid <- sprintf(fmt, as.numeric(otbl$mid))
     otbl$hi <- sprintf(fmt, as.numeric(otbl$hi))
     otbl$lo <- sprintf(fmt, as.numeric(otbl$lo))
-    otbl$qrng <- paste0("(", otbl$lo, " - ", otbl$hi, ")")
-    otbl$mqrng <- paste0(otbl$mid, " ", otbl$qrng)
+    otbl$qrng <- paste0("(", otbl$lo, " - ", otbl$hi, ")", recycle0 = TRUE)
+    otbl$mqrng <- paste0(otbl$mid, " ", otbl$qrng, recycle0 = TRUE)
     write.csv(otbl, file = outfile, row.names = FALSE)
   }
   rez

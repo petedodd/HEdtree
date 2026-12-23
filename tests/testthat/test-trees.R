@@ -37,6 +37,16 @@ test_that("PruneByOutcome keeps routes to chosen leaves only", {
   expect_equal(tree$totalCount, 5)
 })
 
+test_that("PruneByOutcome only needs outcomes on leaves, and says which are missing", {
+  tree <- make_tree()
+  tree$alive <- NULL
+  tree$a$alive <- NA
+  expect_equal(node_names(PruneByOutcome(tree, "alive")), c("start", "a", "a1", "b"))
+  tree$a$a2$alive <- NULL
+  expect_error(PruneByOutcome(tree, "alive"), "'alive' for leaves: start/a/a2", fixed = TRUE)
+  expect_error(PruneByOutcome(tree, "alive", negate = TRUE), "start/a/a2", fixed = TRUE)
+})
+
 test_that("labels can be set from data and written to file", {
   tree <- make_tree()
   LabelFromData(tree, data.frame(z = 1:5, w = letters[1:5]))

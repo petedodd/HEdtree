@@ -58,6 +58,33 @@ test_that("parse.parmtable test mode writes plots and a summary", {
   expect_equal(res$hi, 0.674)
 })
 
+test_that("parse.parmtable test mode copes with no distributions to report", {
+  dir <- tempfile("parmtable")
+  on.exit(unlink(dir, recursive = TRUE))
+  tab <- data.frame(NAME = c("k", "vec"), DIST = c("10", "[1,2,3]"))
+  parms <- parse.parmtable(tab, testdir = dir)
+  expect_equal(parms$k, 10)
+  expect_equal(list.files(dir), "out_parmtable.csv")
+  res <- read.csv(file.path(dir, "out_parmtable.csv"))
+  expect_equal(nrow(res), 0)
+  expect_named(res, c("parm", "mid", "lo", "hi", "qrng", "mqrng"))
+})
+
+test_that("parse.parmtable accepts a data.table", {
+  parms <- parse.parmtable(data.table::as.data.table(mvn_table))
+  expect_named(parms, c("k", "acc", "b"))
+  expect_equal(parms$k, 10)
+  expect_equal(parms$b$q(0.5), qbeta(0.5, 3, 4))
+})
+
+test_that("makePSA explains what is wrong with its input", {
+  parms <- parse.parmtable(mvn_table)
+  expect_error(makePSA(2, parms), "jointly generated parameters: acc")
+  ## pairs alone are still allowed without names
+  expect_equal(dim(makePSA(2, parms["acc"])), c(2, 2))
+  expect_error(makePSA(2, list(k = 1, vec = 1:3)), "'vec' is a vector or matrix")
+})
+
 test_that("moment matching recovers the mean and variance", {
   ab <- getAB(0.6, 0.02)
   expect_equal(ab$a / (ab$a + ab$b), 0.6)

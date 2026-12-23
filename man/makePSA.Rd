@@ -12,7 +12,8 @@ makePSA(N, P, dbls = list())
 \item{P}{parameter object (eg from parse.parmtable)}
 
 \item{dbls}{list of 2-D name vectors for any parameter pairs
-generated jointly (same order as in \code{P})}
+generated jointly (same order as in \code{P}). Needed for each
+multivariate normal, which must have two dimensions.}
 }
 \value{
 \code{data.table} with a column for each parameter and \code{N} rows

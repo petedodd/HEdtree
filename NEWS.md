@@ -11,6 +11,16 @@ First version prepared for CRAN. Existing code should run unchanged.
 * All functions have fuller help pages with examples.
 * Added tests.
 
+Bug fixes, for cases that previously stopped with an error:
+
+* `parse.parmtable()` accepts a data.table or tibble.
+* `parse.parmtable()` with `testdir` works when there are no distributions to
+  report, or when some parameters are vectors or matrices.
+* `PruneByOutcome()` no longer needs the outcome on nodes that are not leaves,
+  and names any leaves without a value.
+* `makePSA()` gives clear errors when `dbls` is missing names for a pair of
+  parameters, or when a parameter is a vector or matrix.
+
 # HEdtree 0.0.0.9000
 
 * Added a `NEWS.md` file to track changes to the package.

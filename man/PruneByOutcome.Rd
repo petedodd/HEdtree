@@ -9,7 +9,8 @@ PruneByOutcome(TREE, outcome, negate = FALSE)
 \arguments{
 \item{TREE}{an input tree}
 
-\item{outcome}{a string for a variable that can be interpreted as >0 on positive outcome leaves}
+\item{outcome}{a string for a variable that can be interpreted as >0 on positive outcome leaves.
+Every leaf needs a value; other nodes do not.}
 
 \item{negate}{whether the indicator should be negated}
 }
