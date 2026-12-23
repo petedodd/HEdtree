@@ -10,6 +10,9 @@ bug fixes listed below.
 * Tree strings that use functions from ggplot2, here, MASS or stringr now need
   that package to be loaded with `library()`.
 * All functions have fuller help pages with examples.
+* `showAllParmz()` has an argument `parmz`, as in `showParmz()`, for trees with
+  quantities other than `cost` and `qol`.
+* `vignette("example")` is now a complete worked example.
 * Added tests.
 
 Bug fixes, for cases that previously stopped with an error:

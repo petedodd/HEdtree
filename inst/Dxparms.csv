@@ -1,0 +1,11 @@
+NAME,DISTRIBUTION,DESCRIPTION
+sens.screen,"B(90,10)",sensitivity of screening test
+spec.screen,"B(50,50)",specificity of screening test
+logit.conf:mn,"MVN:[0,2]",accuracy of confirmatory test (logit sensitivity and specificity)
+logit.conf:sg,"MVN:[[1,-0.5],[-0.5,1]]",accuracy of confirmatory test (logit sensitivity and specificity)
+cost.screen,"G(2,2)",cost of screening test
+cost.conf,"LN(1,1)",cost of confirmatory test
+cost.tx,E(0.01),cost of treatment
+LE,10,discounted life-expectancy
+logit.cfr.tx,"N(-1,0.2)",fatality of disease with treatment (logit)
+cfr.notx,"B(8,2)",fatality of disease without treatment

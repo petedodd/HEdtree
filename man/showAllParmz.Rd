@@ -4,10 +4,12 @@
 \alias{showAllParmz}
 \title{List all parameters in model}
 \usage{
-showAllParmz(TREE)
+showAllParmz(TREE, parmz = c("cost", "p", "qol"))
 }
 \arguments{
 \item{TREE}{decision tree object}
+
+\item{parmz}{names of the node attributes to search for parameters}
 }
 \value{
 character vector of unique basic parameters

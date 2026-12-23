@@ -42,6 +42,7 @@ showParmz <- function(node, parmz = c("cost", "p", "qol")) {
 ##' that only appear within calculations.
 ##'
 ##' @param TREE decision tree object
+##' @param parmz names of the node attributes to search for parameters
 ##' @return character vector of unique basic parameters
 ##' @examples
 ##' tree <- data.tree::Node$new("start")
@@ -51,8 +52,8 @@ showParmz <- function(node, parmz = c("cost", "p", "qol")) {
 ##' showAllParmz(tree)
 ##' @author Pete Dodd
 ##' @export
-showAllParmz <- function(TREE) {
-  B <- showParmz(TREE)
+showAllParmz <- function(TREE, parmz = c("cost", "p", "qol")) {
+  B <- showParmz(TREE, parmz = parmz)
   ## get calx
   cx <- B$calcs
   cx <- gsub("\\*|\\+|-|\\/|\\(|\\)", " ", cx)

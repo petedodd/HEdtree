@@ -1,8 +1,10 @@
 ---
-title: "Basic Example"
-output: rmarkdown::html_vignette
+title: "Worked example: testing and treatment"
+output:
+  rmarkdown::html_vignette:
+    toc: true
 vignette: >
-  %\VignetteIndexEntry{Basic Example}
+  %\VignetteIndexEntry{Worked example: testing and treatment}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -10,126 +12,211 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  fig.width = 6,
+  fig.height = 4
 )
 ```
+
+This example compares testing and treating people for a disease with doing nothing. People have a screening test, and those who are positive have a confirmatory test. Those positive on both tests are treated. All of the numbers are made up.
 
 ```{r tree-diagram, echo=FALSE, fig.cap="", out.width = '80%'}
 knitr::include_graphics("figures/tree_diagram.png")
 ```
 
-We can load in a tree structure as a text file.
+The steps are:
 
-```{r setup, warning=FALSE, message=FALSE}
+1. read in the parameters, and check them
+2. build the tree and label it
+3. test the tree for leaks
+4. work out the values of the labels for each set of parameters
+5. calculate the results
+
+```{r setup, message=FALSE}
 library(HEdtree)
+library(data.tree)
+set.seed(1234)
+```
 
+# Parameters
+
+The parameters are in a CSV file. The first two columns are the names and distributions; any others are for our own notes.
+
+```{r}
+parmtab <- read.csv(system.file("Dxparms.csv", package = "HEdtree"))
+knitr::kable(parmtab)
+```
+
+The letters stand for distributions, which are listed in `?parse.parmtable`. Note that `E` takes a rate, so `E(0.01)` has a mean of 100. The sensitivity and specificity of the confirmatory test are correlated, so they have a bivariate normal distribution on the logit scale. This takes two rows, for the mean and the variance-covariance matrix. Life-expectancy is a fixed number.
+
+It is a good idea to check that the distributions look sensible. If `parse.parmtable` is given a directory, it writes a plot of each distribution there, and a table with their medians and interquartile ranges.
+
+```{r}
+checks <- file.path(tempdir(), "checks")
+P <- parse.parmtable(parmtab, testdir = checks)
+list.files(checks)
+knitr::kable(read.csv(file.path(checks, "out_parmtable.csv"))[, c("parm", "mqrng")])
+```
+
+We can now make a sample for probabilistic sensitivity analysis (PSA). The argument `dbls` gives names to the pair of correlated parameters.
+
+```{r}
+PSA <- makePSA(1000, P, dbls = list(c("logit.sens.conf", "logit.spec.conf")))
+head(PSA)
+```
+
+# Building the tree
+
+The tree of tests is read from a text file, where the number of tabs gives the level of each node.
+
+```{r}
 Dx <- txt2tree(system.file("Dx.txt", package = "HEdtree"))
-
 Dx
 ```
 
-Treatment tree version.
+What happens after testing depends only on whether people are treated. We make a small tree for each case.
 
 ```{r}
-library(data.tree)
-
-
-# create new tree objects
 Tx <- Node$new("treated")
-
 Tx$AddChild("Dies")
 Tx$AddChild("Survives")
-Tx$Dies$p <- "cfr.tx"
-Tx$Survives$p <- "1-cfr.tx"
 
-print(Tx, "p")
-```
-
-No treatment tree version.
-
-```{r}
 noTx <- Node$new("untreated")
 noTx$AddChild("Dies")
 noTx$AddChild("Survives")
-noTx$Dies$p <- "cfr.notx"
-noTx$Survives$p <- "1-cfr.notx"
-
-print(noTx, "p")
 ```
 
-Combine the base tree and the subtrees.
+These are then added wherever they are needed. The second goes in two places, as there are two nodes called "Negative".
 
 ```{r}
-## merge on outcomes
-MergeByName(rootnode = Dx, nodetoadd = Tx, nodename = "Confirmatory test positive")
-MergeByName(rootnode = Dx, nodetoadd = noTx, nodename = "Negative")
-
-print(Dx, "p")
+MergeByName(Dx, Tx, nodename = "Confirmatory test positive")
+MergeByName(Dx, noTx, nodename = "Negative")
+Dx
 ```
 
-```{r}
-## example of setting by grep:
-## check
-Dx$Set(check = 1)
-Dx$Set(check = 0, filterFun = function(x) length(x$children) > 0)
+# Labelling the tree
 
-## deaths
+Each node needs a probability `p`, and a value for every quantity we want to calculate. Some are easy to set in R. Here `check` is 1 at the end of each path, which we use later to test for leaks, and `deaths` counts deaths.
+
+```{r}
+Dx$Set(check = 0)
+Dx$Set(check = 1, filterFun = isLeaf)
 Dx$Set(deaths = 0)
-Dx$Set(deaths = 1, filterFun = function(x) (x$name == "Dies"))
-
-print(Dx, "deaths", "check")
+Dx$Set(deaths = 1, filterFun = function(x) x$name == "Dies")
 ```
 
-Example of using CSV I/O to set labels.
+For the rest it can be easier to use a spreadsheet, which is also useful for getting comments from others. The tree is written to a CSV file:
 
 ```{r, eval = FALSE}
-tree2file(Dx, filename = "Dx0.csv", "p", "check", "deaths", "treatments")
+tree2file(Dx, filename = "Dx.csv", "check", "deaths")
 ```
 
+New columns are added by hand, and the result is read back in to label the tree. The package includes an edited version:
+
 ```{r}
-## read in and set labels
-CD <- read.csv(system.file("Dx1.csv", package = "HEdtree")) # the edited version
-
-LabelFromData(Dx, CD[, c("p", "treatments")])
-
-print(Dx, "p", "treatments", "deaths")
+labels <- read.csv(system.file("Dx2.csv", package = "HEdtree"))
+LabelFromData(Dx, labels[, c("p", "treatments", "cost", "qaly")])
+print(Dx, "p", "check", "deaths", "treatments", "cost", "qaly")
 ```
 
+# Tree functions
+
+The labelled tree is turned into a list of functions, one for each quantity.
+
 ```{r}
-## make tree functions
-qnts <- c("p", "check", "deaths", "treatments")
+qnts <- c("check", "deaths", "treatments", "cost", "qaly")
 tree_fns <- makeTfuns(Dx, qnt = qnts)
-str(tree_fns)
+names(tree_fns)
 ```
 
-$$
-c_0 + p_{screen} (c_{screen} + p_{test} (c_{test} + CFR_{Tx} c_{CFR} + (1 - CFR_{Tx})c_{nCFR})) \cdots
-$$
+Each evaluates an expression for the mean of the quantity over the tree. For example, for treatments:
 
 ```{r}
-## quantity example
-getAQ(Dx, "deaths")
-
-## get the variables
-(pmz <- showAllParmz(Dx))
-
-## make test data
-test <- makeTestData(100, pmz)
-head(test)
-
-tree_fns$checkfun(test)
-
-dat <-
-  data.frame(
-    p.screen = 1,
-    p.test = 1,
-    cfr.tx = 1,
-    cfr.notx = 1
-  )
-
-tree_fns[[1]](dat)
-
-## run all
-test <- appendResults(dat, tree_fns)
-head(test)
+getAQ(Dx, "treatments")
 ```
+
+## Testing for leaks
+
+The probabilities of all paths through the tree should add up to 1. We can test this before having any real parameter values, by using random numbers for the labels.
+
+```{r}
+(labs <- showAllParmz(Dx, parmz = c("p", "cost", "qaly")))
+test <- makeTestData(5, labs)
+tree_fns$checkfun(test)
+```
+
+If any of these were not 1, there would be a mistake in the probabilities on the tree.
+
+# Values for the labels
+
+Some labels on the tree are not in the parameter table. These depend on whether someone has the disease, so we need a row for people with the disease and another for those without, for each set of parameters.
+
+```{r}
+PSA$id <- seq_len(nrow(PSA))
+PSA <- PSA[rep(id, each = 2)]
+PSA$disease <- rep(c(TRUE, FALSE), nrow(PSA) / 2)
+```
+
+The probability of a positive test is the sensitivity in people with the disease, and one minus the specificity in those without.
+
+```{r}
+PSA$p.screen <- ifelse(PSA$disease, PSA$sens.screen, 1 - PSA$spec.screen)
+PSA$p.test <- ifelse(PSA$disease,
+  ilogit(PSA$logit.sens.conf),
+  1 - ilogit(PSA$logit.spec.conf)
+)
+```
+
+We assume that only people with the disease can die.
+
+```{r}
+PSA$cfr.tx <- ifelse(PSA$disease, ilogit(PSA$logit.cfr.tx), 0)
+PSA$cfr.notx <- ifelse(PSA$disease, PSA$cfr.notx, 0)
+```
+
+# Results
+
+The functions are applied to every row, adding a column for each quantity.
+
+```{r}
+PSA <- appendResults(PSA, tree_fns, verbose = FALSE)
+range(PSA$check)
+```
+
+With no testing nobody is treated, so there are no costs, and life-years depend only on the untreated fatality.
+
+```{r}
+PSA$qaly0 <- (1 - PSA$cfr.notx) * PSA$LE
+```
+
+Next we average over people with and without the disease, for each set of parameters. Here 20% of those tested have the disease.
+
+```{r}
+prevalence <- 0.2
+PSA$weight <- ifelse(PSA$disease, prevalence, 1 - prevalence)
+res <- data.frame(
+  dcost = tapply(PSA$weight * PSA$cost, PSA$id, sum),
+  dqaly = tapply(PSA$weight * (PSA$qaly - PSA$qaly0), PSA$id, sum)
+)
+summary(res)
+```
+
+The incremental cost-effectiveness ratio (ICER) is the ratio of the means.
+
+```{r}
+(icer <- mean(res$dcost) / mean(res$dqaly))
+```
+
+The uncertainty can be shown on a cost-effectiveness plane. The slope of the line is the ICER.
+
+```{r}
+plot(res$dqaly, res$dcost,
+  pch = 16, col = rgb(0, 0, 0, 0.2),
+  xlim = c(0, max(res$dqaly)), ylim = c(0, max(res$dcost)),
+  xlab = "Extra QALYs per person", ylab = "Extra cost per person"
+)
+abline(0, icer)
+points(mean(res$dqaly), mean(res$dcost), pch = 16, col = "red")
+```
+
+The results in `PSA` and `res` are ordinary data, so they can be used with other packages for further analysis.
