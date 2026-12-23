@@ -18,31 +18,69 @@ makeOdinModel(
 
 \item{rootname}{base for naming convention}
 
-\item{rootinflow}{if adding a flow in from existing model}
+\item{rootinflow}{the rate that people enter the tree, as a string of odin
+code. Any variables in this that are not in the tree must be defined in the
+wider model, including array indices if needed. The default of \code{"0"}
+has nobody entering, and no equation for the root.}
 
 \item{dimensions}{the dimensions if an array model}
 
 \item{times.array}{should the timescales also be arrays or not?}
 
-\item{quants}{vector of entry-accruing quantities like cost to accumulate}
+\item{quants}{vector of names of quantities like cost, which are accumulated
+each time someone enters a node}
 }
 \value{
 A \code{list} with elements \code{odata} (a \code{data.table} of the
- equations for each node), \code{pmz} (names of the parameters) and
+ parts of the equations for each node), \code{pmz} (names of the parameters) and
  \code{EQNS} (character vector of odin code)
 }
 \description{
 This writes ordinary differential equations for flow through a tree, in the
-syntax used by the \pkg{odin} package. Nodes must have a probability \code{p}
-and a mean time spent in the node \code{T}.
+syntax used by the \pkg{odin} package. The equations can be used as part of a
+wider model, for example to put a diagnostic process in a model of disease
+transmission.
+}
+\details{
+Each node is a compartment, with people waiting there for a mean time
+\code{T} before moving to one of its children with probability \code{p}.
+The compartments are named by position in the tree, e.g. \code{N1.2.1} is the
+first child of the second child of the root. These names are added to the tree
+as \code{oname}.
+
+Connecting the tree to a wider model takes two steps:
+\itemize{
+ \item Entry: \code{rootinflow} is the rate that people enter the tree. The
+  same rate should be subtracted from the compartment they come from. If the
+  root has a time \code{T} they wait there first. If this is missing or 0
+  they go straight to the children of the root.
+ \item Exit: people leave the tree from leaves with a time \code{T}, at the
+  rates in \code{outrates} in the output. These should be added to the
+  compartments they go to. Leaves with \code{T} of 0 have no exit, and so
+  count everyone who has arrived.
+}
+The equations do not include any other ways of leaving, such as death while
+waiting.
 }
 \examples{
-tree <- data.tree::Node$new("start", p = "1", T = "0")
-care <- tree$AddChild("in care", p = "1", T = "t.care")
-care$AddChild("treated", p = "p.treat", T = "t.treat")
-care$AddChild("untreated", p = "1-p.treat", T = "t.none")
-model <- makeOdinModel(tree)
+## people with symptoms wait to be tested, then wait for treatment
+tree <- data.tree::Node$new("Presents", p = "1", T = "t.present")
+tree$AddChild("Treated", p = "p.pos", T = "t.treat")
+tree$AddChild("Missed", p = "1-p.pos", T = "t.miss")
+
+## they enter the tree from compartment I of a wider model
+model <- makeOdinModel(tree, rootinflow = "care*I")
 cat(model$EQNS, sep = "\n")
+
+## rates of leaving, for adding to the wider model
+out <- model$odata$outrates
+names(out) <- model$odata$oname
+id <- tree$Get("oname")
+wider <- c(
+  paste("deriv(I) <- -care*I +", out[id["Missed"]]),
+  paste("deriv(R) <-", out[id["Treated"]])
+)
+cat(wider, sep = "\n")
 }
 \author{
 Pete Dodd

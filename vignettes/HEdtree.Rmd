@@ -182,3 +182,89 @@ mbCopy <- Clone(mb)
 mb2$AddChildNode(mbCopy)
 print(myt, "p", "cost", "qol")
 ```
+
+# Trees within transmission models
+
+A decision tree gives the average outcome of a process, but not how long it takes. If delays matter, the tree can instead be turned into ordinary differential equations (ODEs) and joined to a wider model. For example, people waiting for a diagnosis may still be passing on an infection. The function `makeOdinModel` writes these equations in the syntax of the `odin` package.
+
+Each node becomes a compartment, and needs a mean time spent there (`T`) as well as a probability (`p`). Here people with symptoms wait to be tested, and those with a positive test then wait for treatment.
+
+```{r}
+dx <- Node$new("Presents", p = "1", T = "t.present")
+dx$AddChild("Awaiting treatment", p = "p.pos", T = "t.treat")
+dx$AddChild("Missed", p = "1-p.pos", T = "t.miss")
+```
+
+The wider model is a simple one of people who are susceptible (`S`), infectious (`I`) or recovered (`R`). People leave `I` to enter the tree at a rate `care*I`, those who are treated join `R`, and those who are missed go back to `I`.
+
+```
+      infection          care*I                      1/t.treat
+  S ------------> I ----------------> [ tree ] --------------------> R
+                  ^                      |
+                  +----------------------+
+                     missed: 1/t.miss
+```
+
+The flow into the tree is given as `rootinflow`:
+
+```{r}
+dxmodel <- makeOdinModel(dx, rootinflow = "care*I")
+cat(dxmodel$EQNS, sep = "\n")
+```
+
+The compartments are named by their position in the tree. These names are added to the tree as `oname`, and the rates of leaving each one are in the output as `outrates`:
+
+```{r}
+(id <- dx$Get("oname"))
+out <- setNames(dxmodel$odata$outrates, dxmodel$odata$oname)
+out[id]
+```
+
+The equations for the wider model are written by hand, using these rates for people leaving the tree. The flow `care*I` has to be taken away from `I`, to match the flow into the tree. We also want everyone in the tree to be infectious until they are treated.
+
+```{r}
+wider <- c(
+  "beta <- user()",
+  "care <- user()",
+  "infectious <- I + N1 + N1.1 + N1.2",
+  "total <- S + infectious + R",
+  "initial(S) <- 990",
+  "initial(I) <- 10",
+  "initial(R) <- 0",
+  "deriv(S) <- -beta*S*infectious/total",
+  paste("deriv(I) <- beta*S*infectious/total - care*I +", out[id["Missed"]]),
+  paste("deriv(R) <-", out[id["Awaiting treatment"]])
+)
+```
+
+Putting the two sets of equations together gives a model that `odin` can run. Here we compare a slow and a fast test, with times in days.
+
+```{r, eval = requireNamespace("odin", quietly = TRUE), message = FALSE, fig.width = 6, fig.height = 4}
+gen <- odin::odin_(c(wider, dxmodel$EQNS), target = "r", verbose = FALSE)
+run <- function(t.present) {
+  mod <- gen$new(
+    beta = 0.08, care = 0.1, p.pos = 0.8,
+    t.present = t.present, t.treat = 2, t.miss = 14
+  )
+  as.data.frame(mod$run(0:500))
+}
+slow <- run(t.present = 10)
+fast <- run(t.present = 1)
+
+## nobody is lost
+range(rowSums(slow[, c("S", "I", "R", "N1", "N1.1", "N1.2")]))
+
+plot(slow$t, 1000 - slow$S,
+  type = "l", ylim = c(0, 1000),
+  xlab = "Day", ylab = "People ever infected"
+)
+lines(fast$t, 1000 - fast$S, lty = 2)
+legend("bottomright", c("10 days to test", "1 day to test"), lty = 1:2)
+```
+
+Some things to be aware of:
+
+* Leaves with a time of 0 have no exit, so they count everyone who has arrived.
+* If the root has no time, or a time of 0, people entering go straight to its children. This is useful for trees from `MSorg2tree`, which have an extra node at the top.
+* The equations do not include any other ways of leaving, such as dying while waiting. These need to be added by hand.
+* Quantities such as costs can be accumulated using the argument `quants`. They are added each time someone enters a node.

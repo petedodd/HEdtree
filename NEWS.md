@@ -30,6 +30,11 @@ Bug fixes that change results:
   This argument previously had no effect.
 * `makeOdinModel()` with `quants` no longer repeats the equations of nodes with
   several children, or counts their quantities more than once.
+* `makeOdinModel()` works when labels are decimals or calculations, such as
+  `0.5` or `c1/2`. These were declared as inputs, which is not valid odin code.
+  Quantities that are sums are now put in brackets before being multiplied.
+* `makeOdinModel()` now uses `rootinflow`, which previously had no effect, so that
+  trees can be joined to a wider model. See `vignette("HEdtree")`.
 
 # HEdtree 0.0.0.9000
 

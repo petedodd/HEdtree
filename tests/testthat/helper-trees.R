@@ -29,3 +29,20 @@ timed_tree <- function() {
   tree$Set(T = c("0", "ta", "ta1", "ta2", "tb"))
   tree
 }
+
+## as above, with labels that are decimals or calculations
+awkward_tree <- function() {
+  tree <- timed_tree()
+  tree$Set(p = c("1", "0.5", "(1-pb)*exp(-decay)", "p.x", "1-0.5"))
+  tree$Set(T = c("0", "2.5", "1/rate", "ta/2", "tb"))
+  tree$Set(cost = c("0", "c1+c2", "c1/2", "1.5", "pb*cb"))
+  tree
+}
+
+## values of the derivatives in scalar odin code
+eval_derivs <- function(eqns, values) {
+  eqns <- grep("^deriv", eqns, value = TRUE)
+  res <- vapply(eqns, function(x) eval(parse(text = sub(".*<- ", "", x)), values), 0)
+  names(res) <- sub("^deriv\\((.*)\\) <- .*", "\\1", eqns)
+  res
+}

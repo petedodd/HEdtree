@@ -29,6 +29,7 @@ Imports:
 Suggests: 
     DiagrammeRsvg,
     knitr,
+    odin,
     rmarkdown,
     rsvg,
     testthat (>= 3.0.0)
