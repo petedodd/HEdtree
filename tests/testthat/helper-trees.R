@@ -1,0 +1,25 @@
+## a small labelled tree: start -> (a -> (a1, a2), b)
+make_tree <- function() {
+  tree <- data.tree::Node$new("start")
+  a <- tree$AddChild("a")
+  tree$AddChild("b")
+  a$AddChild("a1")
+  a$AddChild("a2")
+  ## values are in the order start, a, a1, a2, b
+  tree$Set(p = c("1", "pa", "pa1", "1-pa1", "1-pa"))
+  tree$Set(cost = c("0", "ca", "ca1", "0", "cb"))
+  tree$Set(qol = c("0", "0", "q1", "q1*q2", "1"))
+  tree$Set(check = c(0, 0, 1, 1, 1))
+  tree$Set(alive = c(0, 0, 1, 0, 1))
+  tree
+}
+
+make_data <- function() {
+  data.frame(
+    pa = c(0.1, 0.5), pa1 = c(0.3, 0.9),
+    ca = c(1, 2), ca1 = c(3, 4), cb = c(5, 6),
+    q1 = c(0.5, 0.6), q2 = c(0.7, 0.8)
+  )
+}
+
+node_names <- function(tree) unname(tree$Get("name"))
