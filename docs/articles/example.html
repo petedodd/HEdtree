@@ -6,20 +6,19 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Basic Example • HEdtree</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
+<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
 <script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
 <!-- clipboard.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><!-- headroom.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/headroom.min.js" integrity="sha256-AsUX4SJE1+yuDu5+mAVzJbuYNPHj/WroHuZ8Ir/CkE0=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/jQuery.headroom.min.js" integrity="sha256-ZX/yNShbjqsohH1k95liqY9Gd8uOiE1S4vZc+9KQ1K4=" crossorigin="anonymous"></script><!-- pkgdown --><link href="../pkgdown.css" rel="stylesheet">
 <script src="../pkgdown.js"></script><meta property="og:title" content="Basic Example">
-<meta property="og:description" content="HEdtree">
 <!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
 <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
 <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
 <![endif]-->
 </head>
 <body data-spy="scroll" data-target="#toc">
-    
+
 
     <div class="container template-article">
       <header><div class="navbar navbar-default navbar-fixed-top" role="navigation">
@@ -33,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">HEdtree</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.0.0.9000</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.1.0</span>
       </span>
     </div>
 
@@ -48,7 +47,7 @@
 <li class="dropdown">
   <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
     Articles
-     
+
     <span class="caret"></span>
   </a>
   <ul class="dropdown-menu" role="menu">
@@ -57,8 +56,18 @@
     </li>
   </ul>
 </li>
+<li>
+  <a href="../news/index.html">Changelog</a>
+</li>
       </ul>
-<ul class="nav navbar-nav navbar-right"></ul>
+<ul class="nav navbar-nav navbar-right">
+<li>
+  <a href="https://github.com/petedodd/HEdtree/" class="external-link">
+    <span class="fab fa-github fa-lg"></span>
+
+  </a>
+</li>
+      </ul>
 </div>
 <!--/.nav-collapse -->
   </div>
@@ -66,7 +75,7 @@
 </div>
 <!--/.navbar -->
 
-      
+
 
       </header><div class="row">
   <div class="col-md-9 contents">
@@ -74,19 +83,19 @@
       <h1 data-toc-skip>Basic Example</h1>
             
       
-      
+      <small class="dont-index">Source: <a href="https://github.com/petedodd/HEdtree/blob/HEAD/vignettes/example.Rmd" class="external-link"><code>vignettes/example.Rmd</code></a></small>
       <div class="hidden name"><code>example.Rmd</code></div>
 
     </div>
 
     
     
-<p><img src="figures/tree_diagram.png" width="80%"></p>
+<p><img src="figures/tree_diagram.png" class="r-plt" alt="" width="80%"></p>
 <p>We can load in a tree structure as a text file.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">HEdtree</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/petedodd/HEdtree" class="external-link">HEdtree</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">Dx</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/txt2tree.html">txt2tree</a></span><span class="op">(</span><span class="st">'inst/Dx.txt'</span><span class="op">)</span></span>
+<span><span class="va">Dx</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/txt2tree.html">txt2tree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"Dx.txt"</span>, package <span class="op">=</span> <span class="st">"HEdtree"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">Dx</span></span>
 <span><span class="co">#&gt;                            levelName</span></span>
@@ -97,16 +106,16 @@
 <span><span class="co">#&gt; 5  °--Negative</span></span></code></pre></div>
 <p>Treatment tree version.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://github.com/gluc/data.tree" class="external-link">data.tree</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gluc/data.tree" class="external-link">data.tree</a></span><span class="op">)</span></span>
 <span></span>
 <span></span>
 <span><span class="co"># create new tree objects</span></span>
-<span><span class="va">Tx</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">'treated'</span><span class="op">)</span></span>
+<span><span class="va">Tx</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">"treated"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">Tx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Dies'</span><span class="op">)</span></span>
-<span><span class="va">Tx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Survives'</span><span class="op">)</span></span>
-<span><span class="va">Tx</span><span class="op">$</span><span class="va">Dies</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'cfr.tx'</span></span>
-<span><span class="va">Tx</span><span class="op">$</span><span class="va">Survives</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'1-cfr.tx'</span></span>
+<span><span class="va">Tx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Dies"</span><span class="op">)</span></span>
+<span><span class="va">Tx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Survives"</span><span class="op">)</span></span>
+<span><span class="va">Tx</span><span class="op">$</span><span class="va">Dies</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"cfr.tx"</span></span>
+<span><span class="va">Tx</span><span class="op">$</span><span class="va">Survives</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"1-cfr.tx"</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">Tx</span>, <span class="st">"p"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      levelName        p</span></span>
@@ -115,11 +124,11 @@
 <span><span class="co">#&gt; 3  °--Survives 1-cfr.tx</span></span></code></pre></div>
 <p>No treatment tree version.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">noTx</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">'untreated'</span><span class="op">)</span></span>
-<span><span class="va">noTx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Dies'</span><span class="op">)</span></span>
-<span><span class="va">noTx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Survives'</span><span class="op">)</span></span>
-<span><span class="va">noTx</span><span class="op">$</span><span class="va">Dies</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'cfr.notx'</span></span>
-<span><span class="va">noTx</span><span class="op">$</span><span class="va">Survives</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'1-cfr.notx'</span></span>
+<code class="sourceCode R"><span><span class="va">noTx</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">"untreated"</span><span class="op">)</span></span>
+<span><span class="va">noTx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Dies"</span><span class="op">)</span></span>
+<span><span class="va">noTx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Survives"</span><span class="op">)</span></span>
+<span><span class="va">noTx</span><span class="op">$</span><span class="va">Dies</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"cfr.notx"</span></span>
+<span><span class="va">noTx</span><span class="op">$</span><span class="va">Survives</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"1-cfr.notx"</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">noTx</span>, <span class="st">"p"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      levelName          p</span></span>
@@ -129,10 +138,10 @@
 <p>Combine the base tree and the subtrees.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## merge on outcomes</span></span>
-<span><span class="fu"><a href="../reference/MergeByName.html">MergeByName</a></span><span class="op">(</span>rootnode <span class="op">=</span> <span class="va">Dx</span>, nodetoadd <span class="op">=</span> <span class="va">Tx</span>, nodename <span class="op">=</span> <span class="st">'Confirmatory test positive'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/MergeByName.html">MergeByName</a></span><span class="op">(</span>rootnode <span class="op">=</span> <span class="va">Dx</span>, nodetoadd <span class="op">=</span> <span class="va">noTx</span>, nodename <span class="op">=</span> <span class="st">'Negative'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/MergeByName.html">MergeByName</a></span><span class="op">(</span>rootnode <span class="op">=</span> <span class="va">Dx</span>, nodetoadd <span class="op">=</span> <span class="va">Tx</span>, nodename <span class="op">=</span> <span class="st">"Confirmatory test positive"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/MergeByName.html">MergeByName</a></span><span class="op">(</span>rootnode <span class="op">=</span> <span class="va">Dx</span>, nodetoadd <span class="op">=</span> <span class="va">noTx</span>, nodename <span class="op">=</span> <span class="st">"Negative"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">Dx</span>,<span class="st">'p'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">Dx</span>, <span class="st">"p"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                             levelName          p</span></span>
 <span><span class="co">#&gt; 1  Screen test                                  </span></span>
 <span><span class="co">#&gt; 2   ¦--Screen positive                          </span></span>
@@ -148,14 +157,14 @@
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## example of setting by grep:</span></span>
 <span><span class="co">## check</span></span>
-<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>check<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>check<span class="op">=</span><span class="fl">0</span>, filterFun<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">children</span><span class="op">)</span><span class="op">&gt;</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>check <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>check <span class="op">=</span> <span class="fl">0</span>, filterFun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">children</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co">## deaths</span></span>
-<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>deaths<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
-<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>deaths<span class="op">=</span><span class="fl">1</span>, filterFun<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">name</span><span class="op">==</span><span class="st">'Dies'</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>deaths <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>deaths <span class="op">=</span> <span class="fl">1</span>, filterFun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">name</span> <span class="op">==</span> <span class="st">"Dies"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">Dx</span>,<span class="st">'deaths'</span>,<span class="st">'check'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">Dx</span>, <span class="st">"deaths"</span>, <span class="st">"check"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                             levelName deaths check</span></span>
 <span><span class="co">#&gt; 1  Screen test                             0     0</span></span>
 <span><span class="co">#&gt; 2   ¦--Screen positive                     0     0</span></span>
@@ -170,22 +179,14 @@
 <span><span class="co">#&gt; 11      °--Survives                        0     1</span></span></code></pre></div>
 <p>Example of using CSV I/O to set labels.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># tree2file(Dx,</span></span>
-<span><span class="co">#           filename = here::here('inst/Dx0.csv'),</span></span>
-<span><span class="co">#           'p','check','deaths','treatments')</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/tree2file.html">tree2file</a></span><span class="op">(</span><span class="va">Dx</span>, filename <span class="op">=</span> <span class="st">"Dx0.csv"</span>, <span class="st">"p"</span>, <span class="st">"check"</span>, <span class="st">"deaths"</span>, <span class="st">"treatments"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">## read in and set labels</span></span>
+<span><span class="va">CD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"Dx1.csv"</span>, package <span class="op">=</span> <span class="st">"HEdtree"</span><span class="op">)</span><span class="op">)</span> <span class="co"># the edited version</span></span>
 <span></span>
-<span><span class="co">## read in and set labels</span></span>
-<span><span class="va">CD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org//reference/here.html" class="external-link">here</a></span><span class="op">(</span><span class="st">'inst/Dx1.csv'</span><span class="op">)</span><span class="op">)</span> <span class="co">#the edited version</span></span>
+<span><span class="fu"><a href="../reference/LabelFromData.html">LabelFromData</a></span><span class="op">(</span><span class="va">Dx</span>, <span class="va">CD</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"p"</span>, <span class="st">"treatments"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co">## want to do automatically</span></span>
-<span><span class="co">## LabelFromData &lt;- function(tree,data){</span></span>
-<span><span class="co">##   ## TODO</span></span>
-<span><span class="co">## }</span></span>
-<span></span>
-<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>p<span class="op">=</span><span class="va">CD</span><span class="op">$</span><span class="va">p</span><span class="op">)</span></span>
-<span><span class="va">Dx</span><span class="op">$</span><span class="fu">Set</span><span class="op">(</span>treatments<span class="op">=</span><span class="va">CD</span><span class="op">$</span><span class="va">treatments</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">Dx</span>,<span class="st">'p'</span>,<span class="st">'treatments'</span>,<span class="st">'deaths'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">Dx</span>, <span class="st">"p"</span>, <span class="st">"treatments"</span>, <span class="st">"deaths"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                             levelName          p treatments deaths</span></span>
 <span><span class="co">#&gt; 1  Screen test                                 1          0      0</span></span>
 <span><span class="co">#&gt; 2   ¦--Screen positive                  p.screen          0      0</span></span>
@@ -198,50 +199,53 @@
 <span><span class="co">#&gt; 9   °--Negative                       1-p.screen          0      0</span></span>
 <span><span class="co">#&gt; 10      ¦--Dies                         cfr.notx          0      1</span></span>
 <span><span class="co">#&gt; 11      °--Survives                   1-cfr.notx          0      0</span></span></code></pre></div>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## make tree functions</span></span>
-<span><span class="va">qnts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'p'</span>,<span class="st">'check'</span>,<span class="st">'deaths'</span>,<span class="st">'treatments'</span><span class="op">)</span></span>
-<span><span class="va">tree_fns</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTfuns.html">makeTfuns</a></span><span class="op">(</span><span class="va">Dx</span>, qnt<span class="op">=</span><span class="va">qnts</span><span class="op">)</span></span>
+<span><span class="va">qnts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"p"</span>, <span class="st">"check"</span>, <span class="st">"deaths"</span>, <span class="st">"treatments"</span><span class="op">)</span></span>
+<span><span class="va">tree_fns</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTfuns.html">makeTfuns</a></span><span class="op">(</span><span class="va">Dx</span>, qnt <span class="op">=</span> <span class="va">qnts</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">tree_fns</span><span class="op">)</span></span>
 <span><span class="co">#&gt; List of 4</span></span>
 <span><span class="co">#&gt;  $ pfun         :function (dat)  </span></span>
-<span><span class="co">#&gt;   ..- attr(*, "srcref")= 'srcref' int [1:8] 16 32 16 62 32 62 274 274</span></span>
-<span><span class="co">#&gt;   .. ..- attr(*, "srcfile")=Classes 'srcfilealias', 'srcfile' &lt;environment: 0x000001dcdaa20218&gt; </span></span>
 <span><span class="co">#&gt;  $ checkfun     :function (dat)  </span></span>
-<span><span class="co">#&gt;   ..- attr(*, "srcref")= 'srcref' int [1:8] 16 32 16 62 32 62 274 274</span></span>
-<span><span class="co">#&gt;   .. ..- attr(*, "srcfile")=Classes 'srcfilealias', 'srcfile' &lt;environment: 0x000001dcdaa20218&gt; </span></span>
 <span><span class="co">#&gt;  $ deathsfun    :function (dat)  </span></span>
-<span><span class="co">#&gt;   ..- attr(*, "srcref")= 'srcref' int [1:8] 16 32 16 62 32 62 274 274</span></span>
-<span><span class="co">#&gt;   .. ..- attr(*, "srcfile")=Classes 'srcfilealias', 'srcfile' &lt;environment: 0x000001dcdaa20218&gt; </span></span>
-<span><span class="co">#&gt;  $ treatmentsfun:function (dat)  </span></span>
-<span><span class="co">#&gt;   ..- attr(*, "srcref")= 'srcref' int [1:8] 16 32 16 62 32 62 274 274</span></span>
-<span><span class="co">#&gt;   .. ..- attr(*, "srcfile")=Classes 'srcfilealias', 'srcfile' &lt;environment: 0x000001dcdaa20218&gt;</span></span></code></pre></div>
-<p><span class="math display">\[
-c_0 + p_{screen} (c_{screen} + p_{test} (c_{test} + CFR_{Tx} c_{CFR} +
-(1 - CFR_{Tx})c_{nCFR})) \cdots
-\]</span></p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<span><span class="co">#&gt;  $ treatmentsfun:function (dat)</span></span></code></pre></div>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><msub><mi>p</mi><mrow><mi>s</mi><mi>c</mi><mi>r</mi><mi>e</mi><mi>e</mi><mi>n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mrow><mi>s</mi><mi>c</mi><mi>r</mi><mi>e</mi><mi>e</mi><mi>n</mi></mrow></msub><mo>+</mo><msub><mi>p</mi><mrow><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mrow><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msub><mo>+</mo><mi>C</mi><mi>F</mi><msub><mi>R</mi><mrow><mi>T</mi><mi>x</mi></mrow></msub><msub><mi>c</mi><mrow><mi>C</mi><mi>F</mi><mi>R</mi></mrow></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>C</mi><mi>F</mi><msub><mi>R</mi><mrow><mi>T</mi><mi>x</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>c</mi><mrow><mi>n</mi><mi>C</mi><mi>F</mi><mi>R</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">
+c_0 + p_{screen} (c_{screen} + p_{test} (c_{test} + CFR_{Tx} c_{CFR} + (1 - CFR_{Tx})c_{nCFR})) \cdots
+</annotation></semantics></math></p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## quantity example</span></span>
-<span><span class="fu"><a href="../reference/getAQ.html">getAQ</a></span><span class="op">(</span><span class="va">Dx</span>, <span class="st">'deaths'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/getAQ.html">getAQ</a></span><span class="op">(</span><span class="va">Dx</span>, <span class="st">"deaths"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "0+(p.screen)*(0+(p.test)*(0+(cfr.tx)*(1)+(1-cfr.tx)*(0))+(1-p.test)*(0+(cfr.notx)*(1)+(1-cfr.notx)*(0)))+(1-p.screen)*(0+(cfr.notx)*(1)+(1-cfr.notx)*(0))"</span></span>
 <span></span>
 <span><span class="co">## get the variables</span></span>
 <span><span class="op">(</span><span class="va">pmz</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/showAllParmz.html">showAllParmz</a></span><span class="op">(</span><span class="va">Dx</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "cfr.tx"   "p.test"   "cfr.notx" "p.screen"</span></span>
 <span></span>
-<span><span class="co">##TODO: wheres this function?</span></span>
 <span><span class="co">## make test data</span></span>
-<span><span class="co"># test &lt;- makeTestData(100,pmz)</span></span>
-<span><span class="co"># head(test)</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># tree_fns$checkfun(test)</span></span>
+<span><span class="va">test</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTestData.html">makeTestData</a></span><span class="op">(</span><span class="fl">100</span>, <span class="va">pmz</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">test</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Key: &lt;id&gt;</span></span>
+<span><span class="co">#&gt;       id   cfr.notx      cfr.tx   p.screen    p.test</span></span>
+<span><span class="co">#&gt;    &lt;int&gt;      &lt;num&gt;       &lt;num&gt;      &lt;num&gt;     &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     1 0.14531584 0.007399441 0.12755765 0.4183614</span></span>
+<span><span class="co">#&gt; 2:     2 0.85438389 0.466393497 0.26118612 0.6688707</span></span>
+<span><span class="co">#&gt; 3:     3 0.21314931 0.497777389 0.28841703 0.5076503</span></span>
+<span><span class="co">#&gt; 4:     4 0.21031074 0.289767245 0.01476902 0.6603593</span></span>
+<span><span class="co">#&gt; 5:     5 0.03952069 0.732881987 0.85372373 0.5117913</span></span>
+<span><span class="co">#&gt; 6:     6 0.94477480 0.772521511 0.41404783 0.8355524</span></span>
+<span></span>
+<span><span class="va">tree_fns</span><span class="op">$</span><span class="fu">checkfun</span><span class="op">(</span><span class="va">test</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   [1] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</span></span>
+<span><span class="co">#&gt;  [38] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</span></span>
+<span><span class="co">#&gt;  [75] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</span></span>
 <span></span>
 <span><span class="va">dat</span> <span class="op">&lt;-</span></span>
-<span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>   p.screen <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>   p.test <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>   cfr.tx <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>   cfr.notx <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>    p.screen <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>    p.test <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>    cfr.tx <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>    cfr.notx <span class="op">=</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">tree_fns</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">(</span><span class="va">dat</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 4</span></span>
@@ -272,16 +276,16 @@ c_0 + p_{screen} (c_{screen} + p_{test} (c_{test} + CFR_{Tx} c_{CFR} +
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>
 </div>
 
-  
 
 
-  
+
+
 
   </body>
 </html>

@@ -6,20 +6,19 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Overview of HEdtree • HEdtree</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
+<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
 <script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
 <!-- clipboard.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><!-- headroom.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/headroom.min.js" integrity="sha256-AsUX4SJE1+yuDu5+mAVzJbuYNPHj/WroHuZ8Ir/CkE0=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/jQuery.headroom.min.js" integrity="sha256-ZX/yNShbjqsohH1k95liqY9Gd8uOiE1S4vZc+9KQ1K4=" crossorigin="anonymous"></script><!-- pkgdown --><link href="../pkgdown.css" rel="stylesheet">
 <script src="../pkgdown.js"></script><meta property="og:title" content="Overview of HEdtree">
-<meta property="og:description" content="HEdtree">
 <!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
 <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
 <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
 <![endif]-->
 </head>
 <body data-spy="scroll" data-target="#toc">
-    
+
 
     <div class="container template-article">
       <header><div class="navbar navbar-default navbar-fixed-top" role="navigation">
@@ -33,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">HEdtree</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.0.0.9000</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.1.0</span>
       </span>
     </div>
 
@@ -48,7 +47,7 @@
 <li class="dropdown">
   <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
     Articles
-     
+
     <span class="caret"></span>
   </a>
   <ul class="dropdown-menu" role="menu">
@@ -57,8 +56,18 @@
     </li>
   </ul>
 </li>
+<li>
+  <a href="../news/index.html">Changelog</a>
+</li>
       </ul>
-<ul class="nav navbar-nav navbar-right"></ul>
+<ul class="nav navbar-nav navbar-right">
+<li>
+  <a href="https://github.com/petedodd/HEdtree/" class="external-link">
+    <span class="fab fa-github fa-lg"></span>
+
+  </a>
+</li>
+      </ul>
 </div>
 <!--/.nav-collapse -->
   </div>
@@ -66,18 +75,19 @@
 </div>
 <!--/.navbar -->
 
-      
 
-      </header><script src="HEdtree_files/htmlwidgets-1.5.4/htmlwidgets.js"></script><script src="HEdtree_files/viz-1.8.2/viz.js"></script><link href="HEdtree_files/DiagrammeR-styles-0.2/styles.css" rel="stylesheet">
-<script src="HEdtree_files/grViz-binding-1.0.9/grViz.js"></script><div class="row">
+
+      </header><link href="HEdtree_files/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="HEdtree_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="HEdtree_files/viz-1.8.2/viz.js"></script><link href="HEdtree_files/DiagrammeR-styles-0.2/styles.css" rel="stylesheet">
+<script src="HEdtree_files/grViz-binding-1.0.12/grViz.js"></script><div class="row">
   <div class="col-md-9 contents">
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>Overview of HEdtree</h1>
                         <h4 data-toc-skip class="author">P.J Dodd</h4>
             
-            <h4 data-toc-skip class="date">2022-11-13</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
-      
+      <small class="dont-index">Source: <a href="https://github.com/petedodd/HEdtree/blob/HEAD/vignettes/HEdtree.Rmd" class="external-link"><code>vignettes/HEdtree.Rmd</code></a></small>
       <div class="hidden name"><code>HEdtree.Rmd</code></div>
 
     </div>
@@ -89,14 +99,14 @@
 </h2>
 <p>First make sure that the package is loaded:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">HEdtree</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/petedodd/HEdtree" class="external-link">HEdtree</a></span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## </span></span>
 <span><span class="co">## Attaching package: 'HEdtree'</span></span></code></pre>
 <pre><code><span><span class="co">## The following object is masked from 'package:stats':</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">##     simulate</span></span></code></pre>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://github.com/gluc/data.tree" class="external-link">data.tree</a></span><span class="op">)</span>              <span class="co">#needed?</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gluc/data.tree" class="external-link">data.tree</a></span><span class="op">)</span> <span class="co"># for making trees directly</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="making-a-tree">Making a tree<a class="anchor" aria-label="anchor" href="#making-a-tree"></a>
@@ -105,29 +115,43 @@
 decision tree by first creating an empty tree object and then adding to
 it child nodes using the <code>AddChild()</code> function.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">myt</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">'mytree'</span><span class="op">)</span></span>
-<span><span class="va">ma</span> <span class="op">&lt;-</span> <span class="va">myt</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Option A'</span><span class="op">)</span></span>
-<span><span class="va">mb</span> <span class="op">&lt;-</span> <span class="va">myt</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Option B'</span><span class="op">)</span></span>
-<span><span class="va">ma1</span> <span class="op">&lt;-</span> <span class="va">ma</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Option A1'</span><span class="op">)</span></span>
-<span><span class="va">ma2</span> <span class="op">&lt;-</span> <span class="va">ma</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Option A2'</span><span class="op">)</span></span>
-<span><span class="va">mb1</span> <span class="op">&lt;-</span> <span class="va">mb</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Option B1'</span><span class="op">)</span></span>
-<span><span class="va">mb2</span> <span class="op">&lt;-</span> <span class="va">mb</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">'Option B2'</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">myt</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">"mytree"</span><span class="op">)</span></span>
+<span><span class="va">ma</span> <span class="op">&lt;-</span> <span class="va">myt</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Option A"</span><span class="op">)</span></span>
+<span><span class="va">mb</span> <span class="op">&lt;-</span> <span class="va">myt</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Option B"</span><span class="op">)</span></span>
+<span><span class="va">ma1</span> <span class="op">&lt;-</span> <span class="va">ma</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Option A1"</span><span class="op">)</span></span>
+<span><span class="va">ma2</span> <span class="op">&lt;-</span> <span class="va">ma</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Option A2"</span><span class="op">)</span></span>
+<span><span class="va">mb1</span> <span class="op">&lt;-</span> <span class="va">mb</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Option B1"</span><span class="op">)</span></span>
+<span><span class="va">mb2</span> <span class="op">&lt;-</span> <span class="va">mb</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Option B2"</span><span class="op">)</span></span></code></pre></div>
 <p>We can also add incoming probabilities (<code>p</code>), as well as
 costs (<code>cost</code>) and health-related quality of life
 (<code>qol</code>) parameters for these nodes</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## p/q/c</span></span>
-<span><span class="va">myt</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'myp'</span>; <span class="va">myt</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">'myq'</span>; <span class="va">myt</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">'myc'</span></span>
-<span><span class="va">ma</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'ap'</span>; <span class="va">ma</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">'aq'</span>; <span class="va">ma</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">'ac'</span></span>
-<span><span class="va">mb</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'bp'</span>; <span class="va">mb</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">'bq'</span>; <span class="va">mb</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">'bc'</span></span>
-<span><span class="va">ma1</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'a1p'</span>; <span class="va">ma1</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">'a1q'</span>; <span class="va">ma1</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">'a1c'</span></span>
-<span><span class="va">mb1</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'b1p'</span>; <span class="va">mb1</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">'b1q'</span>; <span class="va">mb1</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">'b1c'</span></span>
-<span><span class="va">ma2</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'a2p'</span>; <span class="va">ma2</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">'a2q'</span>; <span class="va">ma2</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">'a2c'</span></span>
-<span><span class="va">mb2</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'b2p'</span>; <span class="va">mb2</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">'b2q'</span>; <span class="va">mb2</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">'b2c'</span></span></code></pre></div>
-<p>We can check we’re on the right lines using ASCI-style
+<code class="sourceCode R"><span><span class="co">## probability, quality of life and cost</span></span>
+<span><span class="va">myt</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"myp"</span></span>
+<span><span class="va">myt</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">"myq"</span></span>
+<span><span class="va">myt</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">"myc"</span></span>
+<span><span class="va">ma</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"ap"</span></span>
+<span><span class="va">ma</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">"aq"</span></span>
+<span><span class="va">ma</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">"ac"</span></span>
+<span><span class="va">mb</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"bp"</span></span>
+<span><span class="va">mb</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">"bq"</span></span>
+<span><span class="va">mb</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">"bc"</span></span>
+<span><span class="va">ma1</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"a1p"</span></span>
+<span><span class="va">ma1</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">"a1q"</span></span>
+<span><span class="va">ma1</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">"a1c"</span></span>
+<span><span class="va">mb1</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"b1p"</span></span>
+<span><span class="va">mb1</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">"b1q"</span></span>
+<span><span class="va">mb1</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">"b1c"</span></span>
+<span><span class="va">ma2</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"a2p"</span></span>
+<span><span class="va">ma2</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">"a2q"</span></span>
+<span><span class="va">ma2</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">"a2c"</span></span>
+<span><span class="va">mb2</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"b2p"</span></span>
+<span><span class="va">mb2</span><span class="op">$</span><span class="va">qol</span> <span class="op">&lt;-</span> <span class="st">"b2q"</span></span>
+<span><span class="va">mb2</span><span class="op">$</span><span class="va">cost</span> <span class="op">&lt;-</span> <span class="st">"b2c"</span></span></code></pre></div>
+<p>We can check we’re on the right lines using ASCII-style
 visualization:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">myt</span>,<span class="st">'p'</span>,<span class="st">'cost'</span>,<span class="st">'qol'</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">myt</span>, <span class="st">"p"</span>, <span class="st">"cost"</span>, <span class="st">"qol"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##           levelName   p cost qol</span></span>
 <span><span class="co">## 1 mytree            myp  myc myq</span></span>
 <span><span class="co">## 2  ¦--Option A       ap   ac  aq</span></span>
@@ -147,10 +171,10 @@ manipulation to perform its calculations. For example, we can generate
 strings that correspond to the mean cost or HRQoL for entries to the
 tree.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/getAQ.html">getAQ</a></span><span class="op">(</span><span class="va">myt</span>,<span class="st">'cost'</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/getAQ.html">getAQ</a></span><span class="op">(</span><span class="va">myt</span>, <span class="st">"cost"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "myc+(ap)*(ac+(a1p)*(a1c)+(a2p)*(a2c))+(bp)*(bc+(b1p)*(b1c)+(b2p)*(b2c))"</span></span></code></pre>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/getAQ.html">getAQ</a></span><span class="op">(</span><span class="va">myt</span>,<span class="st">'qol'</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/getAQ.html">getAQ</a></span><span class="op">(</span><span class="va">myt</span>, <span class="st">"qol"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "myq+(ap)*(aq+(a1p)*(a1q)+(a2p)*(a2q))+(bp)*(bq+(b1p)*(b1q)+(b2p)*(b2q))"</span></span></code></pre>
 <p>We can look at an exhaustive list of parameters defined using</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
@@ -160,40 +184,40 @@ tree.</p>
 <p>The function <code>showParmz</code> also collates variables which are
 defined in terms of other defined parameters (using arithmetic
 operations e.g.). It is permissible to define a cost using such an
-operation, e.g. <code>r</code>test$qol &lt;- ‘(b1q-.1)/2’`</p>
+operation, e.g. <code>mb1$qol &lt;- '(b1q-.1)/2'</code>.</p>
 <p>Functions that evaluate these strings on data.frames are built
 using</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">H</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTfuns.html">makeTfuns</a></span><span class="op">(</span><span class="va">myt</span><span class="op">)</span> </span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">H</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTfuns.html">makeTfuns</a></span><span class="op">(</span><span class="va">myt</span><span class="op">)</span></span></code></pre></div>
 <p>We can check that these are working by building a dummy PSA
 data.frame</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## dummy PSA data frame</span></span>
-<span><span class="va">psadf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">10</span><span class="op">*</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">varnmz</span><span class="op">)</span><span class="op">)</span>, ncol<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">varnmz</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">psadf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">10</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">varnmz</span><span class="op">)</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">varnmz</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">varnmz</span></span>
 <span><span class="va">psadf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co">## evaluate</span></span>
-<span><span class="va">H</span><span class="op">$</span><span class="fu">costfun</span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span>                        <span class="co">#return answers</span></span></code></pre></div>
-<pre><code><span><span class="co">##  [1] 2.3749799 1.9180634 2.5683596 1.2320734 1.8402363 1.5119294 1.0813024</span></span>
-<span><span class="co">##  [8] 1.0174114 1.2409102 0.9369221</span></span></code></pre>
+<span><span class="va">H</span><span class="op">$</span><span class="fu">costfun</span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span> <span class="co"># return answers</span></span></code></pre></div>
+<pre><code><span><span class="co">##  [1] 1.5673624 1.8615000 0.7546105 1.6351783 1.4852944 1.6120875 1.3541648</span></span>
+<span><span class="co">##  [8] 1.8272817 1.6550693 1.3104243</span></span></code></pre>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">H</span><span class="op">$</span><span class="fu">qolfun</span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##  [1] 1.3435799 1.7897020 1.3139616 1.8288637 2.1939080 1.3680744 1.1152204</span></span>
-<span><span class="co">##  [8] 0.5671766 1.6881283 0.9305775</span></span></code></pre>
+<pre><code><span><span class="co">##  [1] 2.4122802 2.1021895 0.9379846 1.2572664 3.1282750 1.3387705 1.4706695</span></span>
+<span><span class="co">##  [8] 1.0787314 1.7733328 1.7007597</span></span></code></pre>
 <div class="section level3">
 <h3 id="use-of-functions">Use of functions<a class="anchor" aria-label="anchor" href="#use-of-functions"></a>
 </h3>
 <p>It is also permitted to call on functions that are defined in
 higher-level environments, e.g.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ma1</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">'accpfun(age)'</span></span>
-<span><span class="va">accpfun</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span><span class="op">+</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">psadf</span><span class="op">$</span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span>          <span class="co">#add an age in </span></span>
-<span><span class="va">H</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTfuns.html">makeTfuns</a></span><span class="op">(</span><span class="va">myt</span><span class="op">)</span>                 <span class="co">#remake the functions</span></span>
-<span><span class="va">H</span><span class="op">$</span><span class="fu">costfun</span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span>                    <span class="co">#test </span></span></code></pre></div>
-<pre><code><span><span class="co">##  [1] 2.2985298 2.0670110 2.5872409 1.2362249 1.8917223 1.5192194 1.0852704</span></span>
-<span><span class="co">##  [8] 1.0467271 1.3471116 0.9561227</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">ma1</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="st">"accpfun(age)"</span></span>
+<span><span class="va">accpfun</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">psadf</span><span class="op">$</span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span><span class="op">)</span> <span class="co"># add an age in</span></span>
+<span><span class="va">H</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTfuns.html">makeTfuns</a></span><span class="op">(</span><span class="va">myt</span><span class="op">)</span> <span class="co"># remake the functions</span></span>
+<span><span class="va">H</span><span class="op">$</span><span class="fu">costfun</span><span class="op">(</span><span class="va">psadf</span><span class="op">)</span> <span class="co"># test</span></span></code></pre></div>
+<pre><code><span><span class="co">##  [1] 1.526652 2.159664 0.838025 1.642902 1.614764 2.127979 1.363484 1.845916</span></span>
+<span><span class="co">##  [9] 2.109375 1.331838</span></span></code></pre>
 <p>Note: this example also illustrates how one can include individual
 characteristics from a population and use them to influence their
 outcomes.</p>
@@ -205,33 +229,86 @@ outcomes.</p>
 <p>Plotting to a web browser can be achieved by</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plotter.html">plotter</a></span><span class="op">(</span><span class="va">myt</span><span class="op">)</span></span></code></pre></div>
-<div id="htmlwidget-5e28008c2aaabcd85c46" style="width:700px;height:432.632880098888px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-5e28008c2aaabcd85c46">{"x":{"diagram":"digraph {\n\ngraph [rankdir = \"LR\"]\n\n\n\n  \"1\" [label = \"mytree\nmyc\nmyq\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"2\" [label = \"Option A\nac\naq\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"3\" [label = \"Option A1\na1c\na1q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"4\" [label = \"Option A2\na2c\na2q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"5\" [label = \"Option B\nbc\nbq\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"6\" [label = \"Option B1\nb1c\nb1q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"7\" [label = \"Option B2\nb2c\nb2q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n\"1\"->\"2\" [fontname = \"helvetica\", label = \"ap\"] \n\"1\"->\"5\" [fontname = \"helvetica\", label = \"bp\"] \n\"2\"->\"3\" [fontname = \"helvetica\", label = \"accpfun(age)\"] \n\"2\"->\"4\" [fontname = \"helvetica\", label = \"a2p\"] \n\"5\"->\"6\" [fontname = \"helvetica\", label = \"b1p\"] \n\"5\"->\"7\" [fontname = \"helvetica\", label = \"b2p\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script><p>If fewer/more labels are needed, this can be achieved using</p>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:700px;height:432.632880098888px;"></div>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"diagram":"digraph {\n\ngraph [rankdir = \"LR\"]\n\n\n\n  \"1\" [label = \"mytree\nmyc\nmyq\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"2\" [label = \"Option A\nac\naq\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"3\" [label = \"Option A1\na1c\na1q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"4\" [label = \"Option A2\na2c\na2q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"5\" [label = \"Option B\nbc\nbq\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"6\" [label = \"Option B1\nb1c\nb1q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"7\" [label = \"Option B2\nb2c\nb2q\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n\"1\"->\"2\" [fontname = \"helvetica\", label = \"ap\"] \n\"1\"->\"5\" [fontname = \"helvetica\", label = \"bp\"] \n\"2\"->\"3\" [fontname = \"helvetica\", label = \"accpfun(age)\"] \n\"2\"->\"4\" [fontname = \"helvetica\", label = \"a2p\"] \n\"5\"->\"6\" [fontname = \"helvetica\", label = \"b1p\"] \n\"5\"->\"7\" [fontname = \"helvetica\", label = \"b2p\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script><p>If fewer/more labels are needed, this can be achieved using</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plotter.html">plotter</a></span><span class="op">(</span><span class="va">myt</span>, varz<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'name'</span><span class="op">)</span>, edgelabel<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<div id="htmlwidget-5c1724cd9bf2215b716b" style="width:700px;height:432.632880098888px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-5c1724cd9bf2215b716b">{"x":{"diagram":"digraph {\n\ngraph [rankdir = \"LR\"]\n\n\n\n  \"1\" [label = \"mytree\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"2\" [label = \"Option A\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"3\" [label = \"Option A1\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"4\" [label = \"Option A2\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"5\" [label = \"Option B\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"6\" [label = \"Option B1\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"7\" [label = \"Option B2\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n\"1\"->\"2\" [fontname = \"helvetica\", fontname = \"helvetica\"] \n\"1\"->\"5\" [fontname = \"helvetica\", fontname = \"helvetica\"] \n\"2\"->\"3\" [fontname = \"helvetica\", fontname = \"helvetica\"] \n\"2\"->\"4\" [fontname = \"helvetica\", fontname = \"helvetica\"] \n\"5\"->\"6\" [fontname = \"helvetica\", fontname = \"helvetica\"] \n\"5\"->\"7\" [fontname = \"helvetica\", fontname = \"helvetica\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script><p>If further formatting or I/O is required,
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plotter.html">plotter</a></span><span class="op">(</span><span class="va">myt</span>, varz <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"name"</span><span class="op">)</span>, edgelabel <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-e5c8c404fe174e4c81bd" style="width:700px;height:432.632880098888px;"></div>
+<script type="application/json" data-for="htmlwidget-e5c8c404fe174e4c81bd">{"x":{"diagram":"digraph {\n\ngraph [rankdir = \"LR\"]\n\n\n\n  \"1\" [label = \"mytree\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"2\" [label = \"Option A\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"3\" [label = \"Option A1\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"4\" [label = \"Option A2\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"5\" [label = \"Option B\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"6\" [label = \"Option B1\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n  \"7\" [label = \"Option B2\", fontname = \"helvetica\", shape = \"box\", fillcolor = \"#FFFFFF\", fontcolor = \"#000000\"] \n\"1\"->\"2\" [fontname = \"helvetica\"] \n\"1\"->\"5\" [fontname = \"helvetica\"] \n\"2\"->\"3\" [fontname = \"helvetica\"] \n\"2\"->\"4\" [fontname = \"helvetica\"] \n\"5\"->\"6\" [fontname = \"helvetica\"] \n\"5\"->\"7\" [fontname = \"helvetica\"] \n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script><p>If further formatting or I/O is required,
 <code>ToDiagrammeRGraph</code> exports the graph as a
 <code>DiagrammeR</code> object (see package of the same name). Or just
 assign the return value to some variable, e.g. <code>test</code>,
-whereupon <code>test$x$digram</code> will contain the associated DOT
+whereupon <code>test$x$diagram</code> will contain the associated DOT
 code.</p>
 </div>
 <div class="section level2">
 <h2 id="reading-in-parameters">Reading in parameters<a class="anchor" aria-label="anchor" href="#reading-in-parameters"></a>
 </h2>
-<p>TODO</p>
+<p>Parameters and their distributions can be kept in a table, such as a
+CSV file. The first column has the parameter names and the second has
+their distributions; see <code><a href="../reference/parse.parmtable.html">?parse.parmtable</a></code> for those
+available. Fixed parameters are given as a number. The function
+<code>parse.parmtable</code> turns the table into a list of parameters,
+each with functions for random draws (<code>r</code>), density
+(<code>d</code>) and quantiles (<code>q</code>).</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  NAME <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"p.treat"</span>, <span class="st">"c.drug"</span>, <span class="st">"q.treat"</span>, <span class="st">"q.none"</span><span class="op">)</span>,</span>
+<span>  DISTRIBUTION <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B(20,80)"</span>, <span class="st">"G(4,25)"</span>, <span class="st">"B(90,10)"</span>, <span class="st">"0.7"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">P</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/parse.parmtable.html">parse.parmtable</a></span><span class="op">(</span><span class="va">tab</span><span class="op">)</span></span>
+<span><span class="va">P</span><span class="op">$</span><span class="va">c.drug</span><span class="op">$</span><span class="fu">r</span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] 209.1398 148.8748  54.9304</span></span></code></pre>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">P</span><span class="op">$</span><span class="va">c.drug</span><span class="op">$</span><span class="fu">q</span><span class="op">(</span><span class="fl">0.5</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] 91.80152</span></span></code></pre>
+<p>If a directory is given as the argument <code>testdir</code>, plots
+and a summary table of the distributions are written there to be
+checked.</p>
+</div>
+<div class="section level2">
+<h2 id="probabilistic-sensitivity-analysis">Probabilistic sensitivity analysis<a class="anchor" aria-label="anchor" href="#probabilistic-sensitivity-analysis"></a>
+</h2>
+<p>A sample from these distributions is made with <code>makePSA</code>,
+giving a row for each set of parameters.</p>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">PSA</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makePSA.html">makePSA</a></span><span class="op">(</span><span class="fl">1000</span>, <span class="va">P</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">PSA</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##      p.treat    c.drug   q.treat q.none</span></span>
+<span><span class="co">##        &lt;num&gt;     &lt;num&gt;     &lt;num&gt;  &lt;num&gt;</span></span>
+<span><span class="co">## 1: 0.1726143 128.64274 0.8957152    0.7</span></span>
+<span><span class="co">## 2: 0.2084804  66.15605 0.8977233    0.7</span></span>
+<span><span class="co">## 3: 0.1637051  91.34465 0.9501314    0.7</span></span>
+<span><span class="co">## 4: 0.2154567  88.70572 0.9289022    0.7</span></span>
+<span><span class="co">## 5: 0.1643500  80.71929 0.9188522    0.7</span></span>
+<span><span class="co">## 6: 0.2233064  21.79611 0.8788391    0.7</span></span></code></pre>
+<p>The tree functions can then be applied to each row, and
+<code>appendResults</code> adds the answers as new columns.</p>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tx</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">"start"</span>, p <span class="op">=</span> <span class="st">"1"</span>, cost <span class="op">=</span> <span class="st">"0"</span>, qol <span class="op">=</span> <span class="st">"0"</span><span class="op">)</span></span>
+<span><span class="va">tx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"treated"</span>, p <span class="op">=</span> <span class="st">"p.treat"</span>, cost <span class="op">=</span> <span class="st">"c.drug"</span>, qol <span class="op">=</span> <span class="st">"q.treat"</span><span class="op">)</span></span>
+<span><span class="va">tx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"untreated"</span>, p <span class="op">=</span> <span class="st">"1-p.treat"</span>, cost <span class="op">=</span> <span class="st">"0"</span>, qol <span class="op">=</span> <span class="st">"q.none"</span><span class="op">)</span></span>
+<span><span class="va">PSA</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/appendResults.html">appendResults</a></span><span class="op">(</span><span class="va">PSA</span>, <span class="fu"><a href="../reference/makeTfuns.html">makeTfuns</a></span><span class="op">(</span><span class="va">tx</span><span class="op">)</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">PSA</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cost"</span>, <span class="st">"qol"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##       cost             qol        </span></span>
+<span><span class="co">##  Min.   : 2.506   Min.   :0.7131  </span></span>
+<span><span class="co">##  1st Qu.:11.825   1st Qu.:0.7329  </span></span>
+<span><span class="co">##  Median :17.633   Median :0.7388  </span></span>
+<span><span class="co">##  Mean   :19.987   Mean   :0.7397  </span></span>
+<span><span class="co">##  3rd Qu.:25.824   3rd Qu.:0.7463  </span></span>
+<span><span class="co">##  Max.   :61.739   Max.   :0.7748</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="manipulating-subtrees">Manipulating subtrees<a class="anchor" aria-label="anchor" href="#manipulating-subtrees"></a>
 </h2>
 <p>Looping back is not permitted (these are <em>tree</em> models after
-all). However, subtrees can be copied and added, potentiall after
+all). However, subtrees can be copied and added, potentially after
 modification.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mbCopy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.tree/man/Clone.html" class="external-link">Clone</a></span><span class="op">(</span><span class="va">mb</span><span class="op">)</span></span>
 <span><span class="va">mb2</span><span class="op">$</span><span class="fu">AddChildNode</span><span class="op">(</span><span class="va">mbCopy</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">myt</span>,<span class="st">'p'</span>,<span class="st">'cost'</span>,<span class="st">'qol'</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">myt</span>, <span class="st">"p"</span>, <span class="st">"cost"</span>, <span class="st">"qol"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##                    levelName            p cost qol</span></span>
 <span><span class="co">## 1  mytree                             myp  myc myq</span></span>
 <span><span class="co">## 2   ¦--Option A                        ap   ac  aq</span></span>
@@ -245,20 +322,121 @@ modification.</p>
 <span><span class="co">## 10              °--Option B2          b2p  b2c b2q</span></span></code></pre>
 </div>
 <div class="section level2">
-<h2 id="todo">TODO<a class="anchor" aria-label="anchor" href="#todo"></a>
+<h2 id="trees-within-transmission-models">Trees within transmission models<a class="anchor" aria-label="anchor" href="#trees-within-transmission-models"></a>
 </h2>
+<p>A decision tree gives the average outcome of a process, but not how
+long it takes. If delays matter, the tree can instead be turned into
+ordinary differential equations (ODEs) and joined to a wider model. For
+example, people waiting for a diagnosis may still be passing on an
+infection. The function <code>makeOdinModel</code> writes these
+equations in the syntax of the <code>odin</code> package.</p>
+<p>Each node becomes a compartment, and needs a mean time spent there
+(<code>T</code>) as well as a probability (<code>p</code>). Here people
+with symptoms wait to be tested, and those with a positive test then
+wait for treatment.</p>
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dx</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/data.tree/man/Node.html" class="external-link">Node</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="st">"Presents"</span>, p <span class="op">=</span> <span class="st">"1"</span>, T <span class="op">=</span> <span class="st">"t.present"</span><span class="op">)</span></span>
+<span><span class="va">dx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Awaiting treatment"</span>, p <span class="op">=</span> <span class="st">"p.pos"</span>, T <span class="op">=</span> <span class="st">"t.treat"</span><span class="op">)</span></span>
+<span><span class="va">dx</span><span class="op">$</span><span class="fu">AddChild</span><span class="op">(</span><span class="st">"Missed"</span>, p <span class="op">=</span> <span class="st">"1-p.pos"</span>, T <span class="op">=</span> <span class="st">"t.miss"</span><span class="op">)</span></span></code></pre></div>
+<p>The wider model is a simple one of people who are susceptible
+(<code>S</code>), infectious (<code>I</code>) or recovered
+(<code>R</code>). People leave <code>I</code> to enter the tree at a
+rate <code>care*I</code>, those who are treated join <code>R</code>, and
+those who are missed go back to <code>I</code>.</p>
+<pre><code>      infection          care*I                      1/t.treat
+  S ------------&gt; I ----------------&gt; [ tree ] --------------------&gt; R
+                  ^                      |
+                  +----------------------+
+                     missed: 1/t.miss</code></pre>
+<p>The flow into the tree is given as <code>rootinflow</code>:</p>
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dxmodel</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeOdinModel.html">makeOdinModel</a></span><span class="op">(</span><span class="va">dx</span>, rootinflow <span class="op">=</span> <span class="st">"care*I"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">dxmodel</span><span class="op">$</span><span class="va">EQNS</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## p.pos &lt;- user()</span></span>
+<span><span class="co">## t.treat &lt;- user()</span></span>
+<span><span class="co">## t.miss &lt;- user()</span></span>
+<span><span class="co">## t.present &lt;- user()</span></span>
+<span><span class="co">## initial(N1) &lt;- 0</span></span>
+<span><span class="co">## initial(N1.1) &lt;- 0</span></span>
+<span><span class="co">## initial(N1.2) &lt;- 0</span></span>
+<span><span class="co">## deriv(N1) &lt;- care*I - N1/(t.present)</span></span>
+<span><span class="co">## deriv(N1.1) &lt;- N1*(p.pos)/(t.present) - N1.1/(t.treat)</span></span>
+<span><span class="co">## deriv(N1.2) &lt;- N1*(1-p.pos)/(t.present) - N1.2/(t.miss)</span></span></code></pre>
+<p>The compartments are named by their position in the tree. These names
+are added to the tree as <code>oname</code>, and the rates of leaving
+each one are in the output as <code>outrates</code>:</p>
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="op">(</span><span class="va">id</span> <span class="op">&lt;-</span> <span class="va">dx</span><span class="op">$</span><span class="fu">Get</span><span class="op">(</span><span class="st">"oname"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##           Presents Awaiting treatment             Missed </span></span>
+<span><span class="co">##               "N1"             "N1.1"             "N1.2"</span></span></code></pre>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">dxmodel</span><span class="op">$</span><span class="va">odata</span><span class="op">$</span><span class="va">outrates</span>, <span class="va">dxmodel</span><span class="op">$</span><span class="va">odata</span><span class="op">$</span><span class="va">oname</span><span class="op">)</span></span>
+<span><span class="va">out</span><span class="op">[</span><span class="va">id</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">##               N1             N1.1             N1.2 </span></span>
+<span><span class="co">## "N1/(t.present)" "N1.1/(t.treat)"  "N1.2/(t.miss)"</span></span></code></pre>
+<p>The equations for the wider model are written by hand, using these
+rates for people leaving the tree. The flow <code>care*I</code> has to
+be taken away from <code>I</code>, to match the flow into the tree. We
+also want everyone in the tree to be infectious until they are
+treated.</p>
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wider</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"beta &lt;- user()"</span>,</span>
+<span>  <span class="st">"care &lt;- user()"</span>,</span>
+<span>  <span class="st">"infectious &lt;- I + N1 + N1.1 + N1.2"</span>,</span>
+<span>  <span class="st">"total &lt;- S + infectious + R"</span>,</span>
+<span>  <span class="st">"initial(S) &lt;- 990"</span>,</span>
+<span>  <span class="st">"initial(I) &lt;- 10"</span>,</span>
+<span>  <span class="st">"initial(R) &lt;- 0"</span>,</span>
+<span>  <span class="st">"deriv(S) &lt;- -beta*S*infectious/total"</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"deriv(I) &lt;- beta*S*infectious/total - care*I +"</span>, <span class="va">out</span><span class="op">[</span><span class="va">id</span><span class="op">[</span><span class="st">"Missed"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"deriv(R) &lt;-"</span>, <span class="va">out</span><span class="op">[</span><span class="va">id</span><span class="op">[</span><span class="st">"Awaiting treatment"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Putting the two sets of equations together gives a model that
+<code>odin</code> can run. Here we compare a slow and a fast test, with
+times in days.</p>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">gen</span> <span class="op">&lt;-</span> <span class="fu">odin</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/odin/man/odin.html" class="external-link">odin_</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">wider</span>, <span class="va">dxmodel</span><span class="op">$</span><span class="va">EQNS</span><span class="op">)</span>, target <span class="op">=</span> <span class="st">"r"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">run</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">t.present</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">mod</span> <span class="op">&lt;-</span> <span class="va">gen</span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
+<span>    beta <span class="op">=</span> <span class="fl">0.08</span>, care <span class="op">=</span> <span class="fl">0.1</span>, p.pos <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>    t.present <span class="op">=</span> <span class="va">t.present</span>, t.treat <span class="op">=</span> <span class="fl">2</span>, t.miss <span class="op">=</span> <span class="fl">14</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">mod</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">500</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">slow</span> <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span>t.present <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="va">fast</span> <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span>t.present <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## nobody is lost</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">rowSums</a></span><span class="op">(</span><span class="va">slow</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"S"</span>, <span class="st">"I"</span>, <span class="st">"R"</span>, <span class="st">"N1"</span>, <span class="st">"N1.1"</span>, <span class="st">"N1.2"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] 1000 1000</span></span></code></pre>
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">slow</span><span class="op">$</span><span class="va">t</span>, <span class="fl">1000</span> <span class="op">-</span> <span class="va">slow</span><span class="op">$</span><span class="va">S</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"l"</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1000</span><span class="op">)</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Day"</span>, ylab <span class="op">=</span> <span class="st">"People ever infected"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">fast</span><span class="op">$</span><span class="va">t</span>, <span class="fl">1000</span> <span class="op">-</span> <span class="va">fast</span><span class="op">$</span><span class="va">S</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"bottomright"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"10 days to test"</span>, <span class="st">"1 day to test"</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<p><img src="HEdtree_files/figure-html/unnamed-chunk-20-1.png" class="r-plt" alt="" width="576"></p>
+<p>Some things to be aware of:</p>
 <ul>
-<li>PSA</li>
-<li>parameter tables</li>
+<li>Leaves with a time of 0 have no exit, so they count everyone who has
+arrived.</li>
+<li>If the root has no time, or a time of 0, people entering go straight
+to its children. This is useful for trees from <code>MSorg2tree</code>,
+which have an extra node at the top.</li>
+<li>The equations do not include any other ways of leaving, such as
+dying while waiting. These need to be added by hand.</li>
+<li>Quantities such as costs can be accumulated using the argument
+<code>quants</code>. They are added each time someone enters a
+node.</li>
 </ul>
 </div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
 
-        <nav id="toc" data-toggle="toc"><h2 data-toc-skip>Contents</h2>
-    </nav>
-</div>
+      </div>
 
 </div>
 
@@ -271,16 +449,16 @@ modification.</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>
 </div>
 
-  
 
 
-  
+
+
 
   </body>
 </html>
